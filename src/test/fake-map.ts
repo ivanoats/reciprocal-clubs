@@ -1,4 +1,4 @@
-import type maplibregl from 'maplibre-gl'
+import type * as maplibregl from 'maplibre-gl'
 
 type Handler = (event?: unknown) => void
 // A once() wrapper carries a reference to the original handler so that off()

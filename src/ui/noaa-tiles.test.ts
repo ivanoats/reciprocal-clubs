@@ -40,7 +40,7 @@ describe('NOAA archive requests', () => {
   it('passes US tiles through unchanged', async () => {
     const response = { data: new Uint8Array([1, 2, 3]) }
     readTile.mockResolvedValueOnce(response)
-    expect(await request('13/1310/2850')).toBe(response)
+    expect(await request('13/1310/2850')).toEqual(response)
   })
 
   describe('at the border', () => {

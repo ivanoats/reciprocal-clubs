@@ -71,12 +71,10 @@ vi.mock('maplibre-gl', () => {
   }
 
   return {
-    default: {
-      Map,
-      Popup,
-      addProtocol,
-    },
-    __esModule: true,
+    Map,
+    Popup,
+    addProtocol,
+    setWorkerUrl: vi.fn(),
   }
 })
 

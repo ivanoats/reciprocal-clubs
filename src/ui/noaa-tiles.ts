@@ -71,9 +71,10 @@ export const createNoaaProtocol = (): AddProtocolAction => {
 
     const response = await protocol.tile(params, controller)
     if (!response.data) return { data: emptyTile.slice() }
-    if (mask === 'us') return response
+    const data = response.data as Uint8Array<ArrayBuffer>
+    if (mask === 'us') return { ...response, data }
 
-    const image = await createImageBitmap(new Blob([response.data as Uint8Array<ArrayBuffer>]))
+    const image = await createImageBitmap(new Blob([data]))
     try {
       controller.signal.throwIfAborted()
       const canvas = new OffscreenCanvas(image.width, image.height)
