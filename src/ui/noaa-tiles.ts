@@ -59,7 +59,7 @@ export const tileMask = (z: number, x: number, y: number) => {
 // MapLibre's image queue needs a decodable image even when a tile is absent.
 const emptyTile = Uint8Array.from(atob(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVQI12NgAAIAAAUAAeImBZsAAAAASUVORK5CYII='
-), c => c.charCodeAt(0))
+), c => c.codePointAt(0) ?? 0)
 
 export const createNoaaProtocol = (): AddProtocolAction => {
   const protocol = new Protocol()

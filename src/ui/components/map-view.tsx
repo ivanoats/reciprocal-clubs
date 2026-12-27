@@ -104,7 +104,8 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
   const { loaded: noaaLoaded, errorCount: noaaErrorCount, lastError: lastNauticalError } =
     useNauticalSourceHealth(map, mapMode)
 
-  const baseLabel = seamap ? 'Seamap' : seamap === null ? 'OSM (Seamap unavailable)' : 'Loading Seamap'
+  const fallbackLabel = seamap === null ? 'OSM (Seamap unavailable)' : 'Loading Seamap'
+  const baseLabel = seamap ? 'Seamap' : fallbackLabel
 
   const featureCollection = useMemo(() => buildFeatureCollection(clubs), [clubs])
 
