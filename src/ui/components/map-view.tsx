@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import maplibregl from 'maplibre-gl'
-import { Protocol } from 'pmtiles'
+import { createNoaaProtocol } from '@/ui/noaa-tiles'
 
 import type { Club } from '@/domain/club'
 import {
@@ -65,7 +65,12 @@ const addClubLayers = (map: maplibregl.Map, data: ReturnType<typeof buildFeature
       type: 'symbol',
       source: SOURCE_ID,
       filter: ['has', 'point_count'],
-      layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Open Sans Bold'], 'text-size': 12 },
+      layout: {
+        'text-field': ['get', 'point_count_abbreviated'],
+        'text-font': [map.getSource('seamap') ? 'Noto Sans SemiBold' : 'Open Sans Bold'],
+        'text-allow-overlap': true,
+        'text-size': 12,
+      },
       paint: { 'text-color': '#ffffff' },
     })
   }
@@ -94,12 +99,12 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
   const [mapMode, setMapMode] = useState<MapMode>('nautical')
   const [map, setMap] = useState<maplibregl.Map | null>(null)
 
-  const mapStyle = useMapStyle(mapMode)
+  const { style: mapStyle, seamap } = useMapStyle(mapMode)
   const { zoom } = useMapViewport(map, clubs, selectedClubName)
   const { loaded: noaaLoaded, errorCount: noaaErrorCount, lastError: lastNauticalError } =
     useNauticalSourceHealth(map, mapMode)
 
-  const activeNauticalSourceLabel = 'PMTiles'
+  const baseLabel = seamap ? 'Seamap' : seamap === null ? 'OSM (Seamap unavailable)' : 'Loading Seamap'
 
   const featureCollection = useMemo(() => buildFeatureCollection(clubs), [clubs])
 
@@ -113,8 +118,7 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
 
   useEffect(() => {
     if (hasRegisteredPmtilesProtocol) return
-    const protocol = new Protocol()
-    maplibregl.addProtocol('pmtiles', protocol.tile)
+    maplibregl.addProtocol('pmtiles', createNoaaProtocol())
     hasRegisteredPmtilesProtocol = true
   }, [])
 
@@ -137,8 +141,11 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
 
     map.on('move', () => map.triggerRepaint())
 
-    map.on('load', () => {
+    map.on('style.load', () => {
       addClubLayers(map, featureCollectionRef.current ?? buildFeatureCollection([]))
+    })
+
+    map.on('load', () => {
 
       map.on('click', CLUSTER_LAYER_ID, (event) => {
         const features = map.queryRenderedFeatures(event.point, { layers: [CLUSTER_LAYER_ID] })
@@ -191,23 +198,13 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
     if (lastStyleRef.current === mapStyle) return
 
     lastStyleRef.current = mapStyle
-    map.setStyle(mapStyle)
-    map.once('styledata', () => {
-      addClubLayers(map, featureCollectionRef.current ?? buildFeatureCollection([]))
-    })
+    map.setStyle(mapStyle, { diff: false })
   }, [map, mapStyle])
 
   // GeoJSON data update — pushes new club data to the existing source.
   useEffect(() => {
     const map = mapRef.current
     if (!map) return
-    if (!map.getSource(SOURCE_ID)) {
-      map.once('load', () => {
-        const source = map.getSource(SOURCE_ID) as maplibregl.GeoJSONSource | undefined
-        source?.setData(featureCollection)
-      })
-      return
-    }
     const source = map.getSource(SOURCE_ID) as maplibregl.GeoJSONSource | undefined
     source?.setData(featureCollection)
   }, [featureCollection])
@@ -225,7 +222,8 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
           rounded: 'full',
           border: '1px solid',
           borderColor: 'borderSubtle',
-          bg: 'bgSurface',
+          bg: 'var(--colors-bg-surface, white)',
+          color: 'var(--colors-text-primary, #0f172a)',
           p: '1',
           boxShadow: 'md',
           opacity: 0.98,
@@ -240,7 +238,7 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             fontSize: 'sm',
             fontWeight: '600',
             color: mapMode === 'nautical' ? 'textPrimary' : 'textMuted',
-            bg: mapMode === 'nautical' ? 'bgCanvas' : 'bgSurface',
+            bg: mapMode === 'nautical' ? 'var(--colors-bg-canvas, #e2e8f0)' : 'bgSurface',
             boxShadow: mapMode === 'nautical' ? 'sm' : 'none',
           })}
           onClick={() => setMapMode('nautical')}
@@ -258,7 +256,7 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             fontSize: 'sm',
             fontWeight: '600',
             color: mapMode === 'standard' ? 'textPrimary' : 'textMuted',
-            bg: mapMode === 'standard' ? 'bgCanvas' : 'bgSurface',
+            bg: mapMode === 'standard' ? 'var(--colors-bg-canvas, #e2e8f0)' : 'bgSurface',
             boxShadow: mapMode === 'standard' ? 'sm' : 'none',
           })}
           onClick={() => setMapMode('standard')}
@@ -276,7 +274,7 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             fontSize: 'sm',
             fontWeight: '600',
             color: mapMode === 'wmts' ? 'textPrimary' : 'textMuted',
-            bg: mapMode === 'wmts' ? 'bgCanvas' : 'bgSurface',
+            bg: mapMode === 'wmts' ? 'var(--colors-bg-canvas, #e2e8f0)' : 'bgSurface',
             boxShadow: mapMode === 'wmts' ? 'sm' : 'none',
           })}
           onClick={() => setMapMode('wmts')}
@@ -292,23 +290,26 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
           className={css({
             position: 'absolute',
             left: '3',
-            bottom: '3',
+            bottom: '16',
+            maxW: '90%',
+            pointerEvents: 'none',
             zIndex: 1,
             rounded: 'md',
             border: '1px solid',
             borderColor: 'borderSubtle',
-            bg: 'bgSurface',
+            bg: 'var(--colors-bg-surface, white)',
             px: '2.5',
             py: '1.5',
             fontSize: 'xs',
-            color: 'textMuted',
+            color: 'var(--colors-text-muted, #334155)',
             boxShadow: 'sm',
             opacity: 0.96,
           })}
         >
           {[
-            `Chart ${activeNauticalSourceLabel}`,
-            noaaLoaded ? 'tiles loaded' : 'loading',
+            baseLabel,
+            noaaLoaded ? 'NOAA (US)' : 'Loading NOAA (US)',
+            'Not for navigation',
             noaaErrorCount > 0 ? `errors ${noaaErrorCount}` : '',
             lastNauticalError,
             zoom < CHART_DETAIL_MIN_ZOOM ? 'zoom in for chart detail' : '',

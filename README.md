@@ -76,12 +76,23 @@ npx markdownlint-cli "**/*.md" --ignore node_modules
 
 ## Nautical chart source configuration
 
-Chart mode is PMTiles-only.
+Chart mode loads the [Open Waters Seamap style][seamap] for depth contours,
+seamarks and land. NOAA raster PMTiles draw above it from zoom 8 in US
+waters. Club markers draw last. If the style request fails, the map keeps
+OpenStreetMap under NOAA. Missing NOAA tiles leave the basemap visible.
 
-- The map reads nautical chart tiles from a PMTiles archive URL.
-- There is no runtime fallback to NOAA XYZ/OpenSeaMap in chart mode.
-- If PMTiles cannot be loaded, chart mode remains blank (with status text) rather
-  than switching to another basemap.
+Some NOAA archive tiles are opaque over Canada. The browser clips them using
+a simplified [International Boundary Commission][ibc] line (v1.3, section
+26). This display mask is specific to the Pacific Northwest. It extends the
+western endpoint offshore and approximates the land border east of the
+straits. Revisit the mask before adding other regions.
+
+Keep MapLibre attribution enabled for source credits. Seamap uses
+crowdsourced seamarks and depths that are not reduced to chart datum.
+This map is for exploring clubs only. Use official charts for navigation.
+
+[seamap]: https://openwaters.io/charts/seamap/
+[ibc]: https://www.internationalboundarycommission.org/en/maps-coordinates/coordinates.php
 
 Start from the template and then adjust values as needed:
 
@@ -159,8 +170,7 @@ Notes:
 
 - MapLibre in the browser cannot read `.mbtiles` files directly.
 - Convert MBTiles to PMTiles first, then serve PMTiles over HTTP.
-- `chart` mode uses PMTiles; `standard` mode remains OSM.
-- There is no chart fallback layer in current behavior.
+- Standard mode uses OpenStreetMap without a nautical overlay.
 
 ### Cloudflare R2 + Worker deployment (recommended for production PMTiles)
 
