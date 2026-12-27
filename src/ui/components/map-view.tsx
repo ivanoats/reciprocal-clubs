@@ -16,7 +16,7 @@ import {
 import { createBaseStyle, useMapStyle } from '@/ui/hooks/use-map-style'
 import { useMapViewport } from '@/ui/hooks/use-map-viewport'
 import { useNauticalSourceHealth } from '@/ui/hooks/use-nautical-source-health'
-import { CHART_DETAIL_MIN_ZOOM } from '@/ui/map-constants'
+import { CHART_DETAIL_MIN_ZOOM, NOAA_MIN_ZOOM } from '@/ui/map-constants'
 import { css } from '../../../styled-system/css'
 
 type MapViewProps = {
@@ -99,13 +99,14 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
   const [mapMode, setMapMode] = useState<MapMode>('nautical')
   const [map, setMap] = useState<maplibregl.Map | null>(null)
 
-  const { style: mapStyle, seamap } = useMapStyle(mapMode)
+  const { style: mapStyle, seamap, rejectSeamap } = useMapStyle(mapMode)
   const { zoom } = useMapViewport(map, clubs, selectedClubName)
   const { loaded: noaaLoaded, errorCount: noaaErrorCount, lastError: lastNauticalError } =
     useNauticalSourceHealth(map, mapMode)
 
   const fallbackLabel = seamap === null ? 'OSM (Seamap unavailable)' : 'Loading Seamap'
   const baseLabel = seamap ? 'Seamap' : fallbackLabel
+  const noaaLabel = noaaLoaded ? 'NOAA (US)' : 'Loading NOAA (US)'
 
   const featureCollection = useMemo(() => buildFeatureCollection(clubs), [clubs])
 
@@ -199,8 +200,23 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
     if (lastStyleRef.current === mapStyle) return
 
     lastStyleRef.current = mapStyle
+
+    // MapLibre reports an invalid style as an error and never fires style.load,
+    // which would leave the map without a basemap or club markers.
+    const stopWatching = () => {
+      map.off('error', onStyleError)
+      map.off('style.load', stopWatching)
+    }
+    const onStyleError = (event: maplibregl.ErrorEvent) => {
+      stopWatching()
+      console.error('Map style rejected', event.error)
+      if (mapStyle.sources.seamap) rejectSeamap()
+    }
+    map.on('error', onStyleError)
+    map.on('style.load', stopWatching)
     map.setStyle(mapStyle, { diff: false })
-  }, [map, mapStyle])
+    return stopWatching
+  }, [map, mapStyle, rejectSeamap])
 
   // GeoJSON data update — pushes new club data to the existing source.
   useEffect(() => {
@@ -309,7 +325,7 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
         >
           {[
             baseLabel,
-            noaaLoaded ? 'NOAA (US)' : 'Loading NOAA (US)',
+            zoom < NOAA_MIN_ZOOM ? '' : noaaLabel,
             'Not for navigation',
             noaaErrorCount > 0 ? `errors ${noaaErrorCount}` : '',
             lastNauticalError,

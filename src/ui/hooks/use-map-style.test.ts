@@ -37,6 +37,7 @@ describe('createBaseStyle', () => {
     const layerIds = (style.layers ?? []).map((layer) => layer.id)
     expect(layerIds).toContain('osm-base')
     expect(layerIds).toContain('nautical-base-0')
+    expect(style.layers.find((layer) => layer.id === 'nautical-base-0')).toMatchObject({ minzoom: 9.5 })
   })
 
   it('standard mode renders only the plain OSM base layer, no nautical or wmts layers', () => {

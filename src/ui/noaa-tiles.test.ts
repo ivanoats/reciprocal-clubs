@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createNoaaProtocol, tileMask } from './noaa-tiles'
 
 describe('NOAA display mask', () => {
@@ -41,5 +41,48 @@ describe('NOAA archive requests', () => {
     const response = { data: new Uint8Array([1, 2, 3]) }
     readTile.mockResolvedValueOnce(response)
     expect(await request('13/1310/2850')).toBe(response)
+  })
+
+  describe('at the border', () => {
+    afterEach(() => vi.unstubAllGlobals())
+
+    const stubCanvas = () => {
+      const calls: string[] = []
+      const points: Array<[number, number]> = []
+      const image = { width: 256, height: 256, close: vi.fn() }
+      const clipped = { clipped: true }
+      vi.stubGlobal('createImageBitmap', vi.fn(async () => image))
+      vi.stubGlobal('OffscreenCanvas', class {
+        getContext = () => ({
+          lineTo: (x: number, y: number) => points.push([x, y]),
+          clip: () => calls.push('clip'),
+          drawImage: () => calls.push('draw'),
+        })
+        transferToImageBitmap = () => clipped
+      })
+      return { calls, points, image, clipped }
+    }
+
+    it('clips the tile to the US side before drawing it', async () => {
+      const { calls, points, image, clipped } = stubCanvas()
+      readTile.mockResolvedValueOnce({ data: new Uint8Array([1]) })
+      expect((await request('8/40/88')).data).toBe(clipped)
+      expect(calls).toEqual(['clip', 'draw'])
+      const mask = tileMask(8, 40, 88)
+      expect(points).toEqual(Array.isArray(mask) ? mask.map((p) => [p.x * 256, p.y * 256]) : null)
+      expect(image.close).toHaveBeenCalledOnce()
+    })
+
+    it('releases the image without drawing when the request is aborted', async () => {
+      const { calls, image } = stubCanvas()
+      readTile.mockResolvedValueOnce({ data: new Uint8Array([1]) })
+      const controller = new AbortController()
+      controller.abort()
+      await expect(createNoaaProtocol()(
+        { url: 'pmtiles://https://example.org/chart.pmtiles/8/40/88', type: 'image' }, controller,
+      )).rejects.toThrow()
+      expect(calls).toEqual([])
+      expect(image.close).toHaveBeenCalledOnce()
+    })
   })
 })

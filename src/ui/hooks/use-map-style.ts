@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { SourceSpecification, StyleSpecification } from 'maplibre-gl'
 
 import {
   type MapMode,
+  NOAA_MIN_ZOOM,
   MAPLIBRE_GLYPHS_URL,
   PMTILES_ARCHIVE_URLS,
   CHART_BOUNDS,
@@ -43,7 +44,7 @@ export const createBaseStyle = (mapMode: MapMode, seamap?: StyleSpecification): 
     id: `nautical-base-${i}`,
     type: 'raster' as const,
     source: `noaa-${i}`,
-    minzoom: 8,
+    minzoom: NOAA_MIN_ZOOM,
     paint: NAUTICAL_RASTER_PAINT,
   }))
 
@@ -115,9 +116,10 @@ const SEAMAP_URL = 'https://tiles.openwaters.io/seamap/style.json'
 
 export const useMapStyle = (mapMode: MapMode) => {
   const [seamap, setSeamap] = useState<StyleSpecification | null>()
+  const hasFetchedRef = useRef(false)
 
   useEffect(() => {
-    if (mapMode !== 'nautical' || seamap) return
+    if (mapMode !== 'nautical' || hasFetchedRef.current) return
     const controller = new AbortController()
     const timer = window.setTimeout(() => controller.abort(), 10000)
     let active = true
@@ -131,7 +133,9 @@ export const useMapStyle = (mapMode: MapMode) => {
         ) {
           throw new Error('Invalid Seamap style')
         }
-        if (active) setSeamap(style)
+        if (!active) return
+        hasFetchedRef.current = true
+        setSeamap(style)
       })
       .catch(() => { if (active) setSeamap(null) })
       .finally(() => window.clearTimeout(timer))
@@ -140,9 +144,12 @@ export const useMapStyle = (mapMode: MapMode) => {
       window.clearTimeout(timer)
       controller.abort()
     }
-  }, [mapMode, seamap])
+  }, [mapMode])
+
+  // A style that MapLibre rejects would fail again, so it is not refetched.
+  const rejectSeamap = useCallback(() => setSeamap(null), [])
 
   const base = seamap ?? undefined
   const style = useMemo(() => createBaseStyle(mapMode, base), [mapMode, base])
-  return { style, seamap }
+  return { style, seamap, rejectSeamap }
 }

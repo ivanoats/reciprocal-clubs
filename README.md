@@ -77,9 +77,10 @@ npx markdownlint-cli "**/*.md" --ignore node_modules
 ## Nautical chart source configuration
 
 Chart mode loads the [Open Waters Seamap style][seamap] for depth contours,
-seamarks and land. NOAA raster PMTiles draw above it from zoom 8 in US
-waters. Club markers draw last. If the style request fails, the map keeps
-OpenStreetMap under NOAA. Missing NOAA tiles leave the basemap visible.
+seamarks and land. NOAA raster PMTiles draw above it from zoom 9.5 in US
+waters. Club markers draw last. If the style request fails or MapLibre
+rejects the style, the map uses OpenStreetMap under NOAA. Missing NOAA
+tiles leave the basemap visible.
 
 Some NOAA archive tiles are opaque over Canada. The browser clips them using
 a simplified [International Boundary Commission][ibc] line (v1.3, section
