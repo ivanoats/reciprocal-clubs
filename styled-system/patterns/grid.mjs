@@ -2,21 +2,16 @@ import { getPatternStyles, patternFns } from '../helpers.mjs';
 import { css } from '../css/index.mjs';
 
 const gridConfig = {
-transform(props, { map, isCssUnit }) {
-  const { columnGap, rowGap, gap, columns, minChildWidth, ...rest } = props;
-  const getValue = (v) => isCssUnit(v) ? v : `token(sizes.${v}, ${v})`;
-  return {
-    display: "grid",
-    gridTemplateColumns: columns != null ? map(columns, (v) => `repeat(${v}, minmax(0, 1fr))`) : minChildWidth != null ? map(minChildWidth, (v) => `repeat(auto-fit, minmax(${getValue(v)}, 1fr))`) : void 0,
-    gap,
-    columnGap,
-    rowGap,
-    ...rest
+transform(props, { map }) {
+  const { gap, columns, minChildWidth, ...rest } = props;
+  const tracks = () => {
+    if (columns != null) return map(columns, (v) => `repeat(${v}, minmax(0, 1fr))`);
+    if (minChildWidth != null) return map(minChildWidth, (v) => `repeat(auto-fit, minmax(min(${v}, 100%), 1fr))`);
+    return void 0;
   };
+  return { display: "grid", gridTemplateColumns: tracks(), gap, ...rest };
 },
-defaultValues(props) {
-  return { gap: props.columnGap || props.rowGap ? void 0 : "8px" };
-}}
+defaultValues:{gap:'4'}}
 
 export const getGridStyle = (styles = {}) => {
   const _styles = getPatternStyles(gridConfig, styles)

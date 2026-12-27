@@ -1,9 +1,15 @@
+import { themeTokens } from '@sustainablewebsites/verdant-design/theme'
+
 export type MapMode = 'nautical' | 'standard' | 'wmts'
 
 export const SOURCE_ID = 'clubs-source'
 export const CLUSTER_LAYER_ID = 'clusters'
 export const CLUSTER_COUNT_LAYER_ID = 'cluster-count'
 export const CLUB_LAYER_ID = 'unclustered-club'
+
+// Basemaps are light in both themes, so markers use Verdant's light values.
+export const CLUB_COLOR = themeTokens.accent.light
+export const SELECTED_CLUB_COLOR = themeTokens.focusRing.light
 
 export const INITIAL_CENTER: [number, number] = [-122.3321, 47.6062]
 export const INITIAL_PNW_BOUNDS: [[number, number], [number, number]] = [

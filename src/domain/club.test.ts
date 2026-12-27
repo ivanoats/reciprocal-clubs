@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { clubMatchesFilters, type Club } from './club'
+import { clubMatchesFilters, compareByDistance, formatDistance, type Club } from './club'
 
 const sampleClub: Club = {
   name: 'Anacortes Yacht Club',
@@ -25,5 +25,23 @@ describe('clubMatchesFilters', () => {
   it('matches free text query against name and address', () => {
     expect(clubMatchesFilters(sampleClub, { query: 'anacortes' })).toBe(true)
     expect(clubMatchesFilters(sampleClub, { query: '611 t ave' })).toBe(true)
+  })
+})
+
+describe('club distance', () => {
+  const unlisted: Club = { ...sampleClub, name: 'Juneau Yacht Club', distanceNm: 0 }
+
+  it('formats a known distance in nautical miles', () => {
+    expect(formatDistance(sampleClub)).toBe('58 nm')
+  })
+
+  it('does not present a missing distance as zero', () => {
+    expect(formatDistance(unlisted)).toBe('Distance not listed')
+  })
+
+  it('sorts nearest first, with unlisted distances last', () => {
+    const near: Club = { ...sampleClub, name: 'Near', distanceNm: 6 }
+    expect([unlisted, sampleClub, near].sort(compareByDistance)).toEqual([near, sampleClub, unlisted])
+    expect([near, unlisted].sort(compareByDistance)).toEqual([near, unlisted])
   })
 })

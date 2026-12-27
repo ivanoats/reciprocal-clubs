@@ -17,6 +17,22 @@ describe('ClubFilters', () => {
     expect(screen.getByRole('combobox')).not.toBeNull()
   })
 
+  it('labels both fields and offers a search button', () => {
+    render(<ClubFilters regions={regions} />)
+
+    expect(screen.getByLabelText('Search')).not.toBeNull()
+    expect(screen.getByLabelText('Region')).not.toBeNull()
+    expect(screen.getByRole('button', { name: 'Search' })).not.toBeNull()
+  })
+
+  it('offers to clear filters only when one is set', () => {
+    const { rerender } = render(<ClubFilters regions={regions} />)
+    expect(screen.queryByRole('link', { name: 'Clear filters' })).toBeNull()
+
+    rerender(<ClubFilters regions={regions} selectedRegion="Puget Sound South" />)
+    expect(screen.getByRole('link', { name: 'Clear filters' })).not.toBeNull()
+  })
+
   it('pre-fills the search input with the query prop', () => {
     render(<ClubFilters query="anacortes" regions={regions} />)
 

@@ -185,3 +185,4 @@ See [`docs/adr/`](adr/) for all recorded decisions:
 | [0005](adr/0005-netlify-deployment-target.md) | Netlify hosting |
 | [0006](adr/0006-nautical-chart-basemap.md) | NOAA nautical chart basemap |
 | [0007](adr/0007-cloudflare-r2-worker-for-pmtiles-delivery.md) | Cloudflare R2 + Worker for PMTiles |
+| [0008](adr/0008-verdant-design-system.md) | Verdant design system |

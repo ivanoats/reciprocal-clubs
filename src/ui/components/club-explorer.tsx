@@ -1,27 +1,47 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 
 import type { Club } from '@/domain/club'
 
 import { css } from '../../../styled-system/css'
-import { ClubDetails } from './club-details'
 import { ClubList } from './club-list'
-import { MapView } from './map-view'
+
+// Only the map needs the browser. The list renders on the server, so clubs are
+// readable before MapLibre arrives.
+const MapView = dynamic(() => import('./map-view').then((mod) => mod.MapView), {
+  ssr: false,
+  loading: () => (
+    <div className={css({ h: 'full', display: 'grid', placeItems: 'center', color: 'ink.muted' })} role="status">
+      Loading map…
+    </div>
+  ),
+})
 
 type ClubExplorerProps = {
   clubs: Club[]
+  totalClubs: number
   initialSelectedClubName?: string
 }
 
-export const ClubExplorer = ({ clubs, initialSelectedClubName }: ClubExplorerProps) => {
+export const ClubExplorer = ({ clubs, totalClubs, initialSelectedClubName }: ClubExplorerProps) => {
   const [selectedClubName, setSelectedClubName] = useState<string | undefined>(initialSelectedClubName)
-  const selectedClub = clubs.find((club) => club.name === selectedClubName)
+  // On phones the map runs edge to edge and stays in view while the list
+  // scrolls under it, unless the screen is too short to share.
   const mapWrapperClass = css({
-    borderRadius: 'xl',
     overflow: 'hidden',
-    bg: 'bgSurface',
-    h: { base: '360px', lg: '640px' },
+    bg: 'surface.200',
+    borderColor: 'border',
+    borderStyle: 'solid',
+    borderWidth: { base: '1px 0', lg: '1px' },
+    borderRadius: { base: '0', lg: 'md' },
+    mx: { base: '-4', md: '-6', lg: '0' },
+    h: { base: '40dvh', lg: 'min(calc(100dvh - 48px), 720px)' },
+    minH: '260px',
+    zIndex: '1',
+    top: { base: '0', lg: '6' },
+    '@media (min-height: 600px)': { position: 'sticky' },
   })
 
   useEffect(() => {
@@ -42,14 +62,23 @@ export const ClubExplorer = ({ clubs, initialSelectedClubName }: ClubExplorerPro
   }, [selectedClubName])
 
   return (
-    <div className={css({ display: 'grid', gap: '6', gridTemplateColumns: { base: '1fr', lg: '1.2fr 1fr' } })}>
+    <div
+      className={css({
+        display: 'grid',
+        gap: '6',
+        alignItems: 'start',
+        gridTemplateColumns: { base: 'minmax(0, 1fr)', lg: 'minmax(0, 3fr) minmax(0, 2fr)' },
+      })}
+    >
       <div className={mapWrapperClass}>
         <MapView clubs={clubs} onSelectClub={setSelectedClubName} selectedClubName={selectedClubName} />
       </div>
-      <div className={css({ display: 'grid', gap: '4' })}>
-        {selectedClub ? <ClubDetails club={selectedClub} /> : null}
-        <ClubList clubs={clubs} onSelectClub={setSelectedClubName} selectedClubName={selectedClubName} />
-      </div>
+      <ClubList
+        clubs={clubs}
+        onSelectClub={setSelectedClubName}
+        selectedClubName={selectedClubName}
+        totalClubs={totalClubs}
+      />
     </div>
   )
 }

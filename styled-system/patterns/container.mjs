@@ -3,14 +3,10 @@ import { css } from '../css/index.mjs';
 
 const containerConfig = {
 transform(props) {
-  return {
-    position: "relative",
-    maxWidth: "8xl",
-    mx: "auto",
-    px: { base: "4", md: "6", lg: "8" },
-    ...props
-  };
-}}
+  const { maxWidth, ...rest } = props;
+  return { position: "relative", width: "100%", maxWidth, marginInline: "auto", paddingInline: { base: "4", md: "6" }, ...rest };
+},
+defaultValues:{maxWidth:'1080px'}}
 
 export const getContainerStyle = (styles = {}) => {
   const _styles = getPatternStyles(containerConfig, styles)

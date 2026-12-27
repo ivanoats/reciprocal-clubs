@@ -18,6 +18,7 @@ class MockMap {
   fitBounds = vi.fn()
   remove = vi.fn()
   resize = vi.fn()
+  addControl = vi.fn()
   on = vi.fn((type: string, handler: (event?: unknown) => void) => {
     ;(this.handlers[type] ??= []).push(handler)
   })
@@ -72,6 +73,7 @@ vi.mock('maplibre-gl', () => {
 
   return {
     Map,
+    NavigationControl: vi.fn(),
     Popup,
     addProtocol,
     setWorkerUrl: vi.fn(),

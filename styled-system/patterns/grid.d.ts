@@ -6,11 +6,11 @@ import type { DistributiveOmit } from '../types/system-types';
 import type { Tokens } from '../tokens/index';
 
 export interface GridProperties {
-   gap?: SystemProperties["gap"]
-	columnGap?: SystemProperties["gap"]
+   columnGap?: SystemProperties["gap"]
 	rowGap?: SystemProperties["gap"]
+	gap?: SystemProperties["gap"]
 	columns?: ConditionalValue<number>
-	minChildWidth?: ConditionalValue<Tokens["sizes"] | Properties["width"]>
+	minChildWidth?: ConditionalValue<string>
 }
 
 interface GridStyles extends GridProperties, DistributiveOmit<SystemStyleObject, keyof GridProperties > {}
@@ -20,5 +20,7 @@ interface GridPatternFn {
   raw: (styles?: GridStyles) => SystemStyleObject
 }
 
-
+/**
+ * Responsive grid: fixed columns, or auto-fit columns with a minimum child width.
+ */
 export declare const grid: GridPatternFn;

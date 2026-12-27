@@ -324,7 +324,8 @@ Notes:
 The app is built with:
 
 - **Next.js 16** with the App Router and React Server Components
-- **Panda CSS** for all styling
+- **Panda CSS** for all styling, with the
+  [Verdant](https://verdant-design.org) preset for tokens and recipes
 - **Ark UI** for accessible headless primitives
 - **MapLibre GL JS** for interactive mapping
 - **Netlify** for app hosting
