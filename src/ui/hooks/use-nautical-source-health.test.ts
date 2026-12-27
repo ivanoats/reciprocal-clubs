@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { useNauticalSourceHealth } from './use-nautical-source-health'
-import { MAX_NAUTICAL_SOURCE_ERRORS_BEFORE_FALLBACK } from '@/ui/map-constants'
+import { type MapMode, MAX_NAUTICAL_SOURCE_ERRORS_BEFORE_FALLBACK } from '@/ui/map-constants'
 import { FakeMap, asMap } from '@/test/fake-map'
 
 const sourceDataEvent = (sourceId: string) => ({ sourceId, sourceDataType: 'content' })
@@ -86,7 +86,7 @@ describe('useNauticalSourceHealth', () => {
     const map = new FakeMap()
     const { result, rerender } = renderHook(
       ({ mode }) => useNauticalSourceHealth(asMap(map), mode),
-      { initialProps: { mode: 'nautical' as const } },
+      { initialProps: { mode: 'nautical' as MapMode } },
     )
 
     act(() => map.emit('error', errorEvent('pmtiles decode failed')))

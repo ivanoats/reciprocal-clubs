@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import maplibregl from 'maplibre-gl'
+import * as maplibregl from 'maplibre-gl'
 import { Protocol } from 'pmtiles'
 
 import type { Club } from '@/domain/club'
@@ -113,6 +113,8 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
 
   useEffect(() => {
     if (hasRegisteredPmtilesProtocol) return
+    // MapLibre 6 can't locate its own worker inside a bundle, so point it at the emitted asset.
+    maplibregl.setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).toString())
     const protocol = new Protocol()
     maplibregl.addProtocol('pmtiles', protocol.tile)
     hasRegisteredPmtilesProtocol = true
