@@ -56,6 +56,8 @@ const addClubLayers = (map: maplibregl.Map, data: ReturnType<typeof buildFeature
         'circle-color': CLUB_COLOR,
         'circle-radius': ['step', ['get', 'point_count'], 18, 12, 24, 32, 30],
         'circle-opacity': 0.9,
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': 2,
       },
     })
   }
