@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/ivanoats/reciprocal-clubs/compare/v1.0.7...v1.1.0) (2026-12-28)
+
+### Features
+
+* **map:** layer US NOAA charts over Open Waters Seamap ([#62](https://github.com/ivanoats/reciprocal-clubs/issues/62)) ([3800bc3](https://github.com/ivanoats/reciprocal-clubs/commit/3800bc3da1ac9d7a68826e0d338f374b2aa3f03d))
+
 ## [1.0.7](https://github.com/ivanoats/reciprocal-clubs/compare/v1.0.6...v1.0.7) (2026-06-26)
 
 ### Bug Fixes
