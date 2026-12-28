@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/ivanoats/reciprocal-clubs/compare/v1.1.0...v1.2.0) (2026-12-28)
+
+### Features
+
+* **ui:** adopt the Verdant design system ([#64](https://github.com/ivanoats/reciprocal-clubs/issues/64)) ([4dff3cd](https://github.com/ivanoats/reciprocal-clubs/commit/4dff3cd3ad4fa181479d526419951202549eea8d))
+
 ## [1.1.0](https://github.com/ivanoats/reciprocal-clubs/compare/v1.0.7...v1.1.0) (2026-12-28)
 
 ### Features
