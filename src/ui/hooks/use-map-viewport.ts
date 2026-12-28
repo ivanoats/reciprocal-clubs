@@ -3,10 +3,27 @@ import type * as maplibregl from 'maplibre-gl'
 
 import type { Club } from '@/domain/club'
 import {
+  CLUB_COLOR,
   CLUB_LAYER_ID,
   CHART_DETAIL_MIN_ZOOM,
   INITIAL_PNW_BOUNDS,
+  SELECTED_CLUB_COLOR,
 } from '@/ui/map-constants'
+
+// Wider than this and the clubs no longer share a useful view. The full list
+// reaches from Hawaii to the Columbia River, but most clubs are in the Northwest.
+const MAX_FIT_SPAN_DEGREES = 15
+
+type Bounds = [[number, number], [number, number]]
+
+export const boundsForClubs = (clubs: Club[]): Bounds => {
+  if (clubs.length === 0) return INITIAL_PNW_BOUNDS
+  const longitudes = clubs.map((club) => club.longitude)
+  const latitudes = clubs.map((club) => club.latitude)
+  const [west, east] = [Math.min(...longitudes), Math.max(...longitudes)]
+  if (east - west > MAX_FIT_SPAN_DEGREES) return INITIAL_PNW_BOUNDS
+  return [[west, Math.min(...latitudes)], [east, Math.max(...latitudes)]]
+}
 
 export const useMapViewport = (
   map: maplibregl.Map | null,
@@ -29,18 +46,13 @@ export const useMapViewport = (
     }
   }, [map])
 
-  // Initial bounds fit — fires once when the map first becomes available.
+  // Fits the map to the filtered clubs, on load and whenever the filters change.
   useEffect(() => {
     if (!map) return
-    const fit = () => { map.fitBounds(INITIAL_PNW_BOUNDS, { padding: 36, duration: 0 }) }
-    if (map.isStyleLoaded()) {
-      fit()
-    } else {
-      map.once('load', fit)
-      // skipcq: JS-0045
-      return () => { map.off('load', fit) }
-    }
-  }, [map])
+    // The camera doesn't depend on the style, and waiting for 'load' would lose
+    // any filter change made after it has fired.
+    map.fitBounds(boundsForClubs(clubs), { padding: 36, maxZoom: 11, duration: 0 })
+  }, [clubs, map])
 
   // Club selection — highlight marker and fly to club.
   useEffect(() => {
@@ -52,8 +64,8 @@ export const useMapViewport = (
       map.setPaintProperty(CLUB_LAYER_ID, 'circle-color', [
         'case',
         ['==', ['get', 'name'], selectedClubName ?? ''],
-        '#f97316',
-        '#0891b2',
+        SELECTED_CLUB_COLOR,
+        CLUB_COLOR,
       ])
     }
 

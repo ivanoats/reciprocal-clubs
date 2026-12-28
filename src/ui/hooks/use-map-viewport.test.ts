@@ -1,8 +1,8 @@
 import { act, renderHook } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { useMapViewport } from './use-map-viewport'
-import { CLUB_LAYER_ID } from '@/ui/map-constants'
+import { boundsForClubs, useMapViewport } from './use-map-viewport'
+import { CLUB_LAYER_ID, INITIAL_PNW_BOUNDS } from '@/ui/map-constants'
 import type { Club } from '@/domain/club'
 import { FakeMap, asMap } from '@/test/fake-map'
 
@@ -16,7 +16,28 @@ const club = (name: string, longitude: number, latitude: number): Club => ({
   latitude,
 })
 
+describe('boundsForClubs', () => {
+  it('encloses the filtered clubs', () => {
+    expect(boundsForClubs([club('A', -122.4, 47.6), club('B', -123.1, 49.2)])).toEqual([[-123.1, 47.6], [-122.4, 49.2]])
+  })
+
+  it('keeps the Pacific Northwest view for no clubs or clubs across the Pacific', () => {
+    expect(boundsForClubs([])).toEqual(INITIAL_PNW_BOUNDS)
+    expect(boundsForClubs([club('A', -122.4, 47.6), club('NZ', 174.8, -36.8)])).toEqual(INITIAL_PNW_BOUNDS)
+  })
+})
+
 describe('useMapViewport', () => {
+  it('refits when the filtered clubs change, even while a style is loading', () => {
+    const map = new FakeMap()
+    map.styleLoaded = false
+    const { rerender } = renderHook(({ clubs }) => useMapViewport(asMap(map), clubs), {
+      initialProps: { clubs: [] as Club[] },
+    })
+    rerender({ clubs: [club('A', 174.8, -36.8)] })
+    expect(map.fitBoundsCalls).toHaveLength(2)
+  })
+
   it('returns the default zoom when there is no map', () => {
     const { result } = renderHook(() => useMapViewport(null, []))
     expect(result.current.zoom).toBe(4.5)
@@ -35,20 +56,10 @@ describe('useMapViewport', () => {
     expect(result.current.zoom).toBe(13)
   })
 
-  it('fits the PNW bounds immediately when the style is already loaded', () => {
-    const map = new FakeMap()
-    map.styleLoaded = true
-    renderHook(() => useMapViewport(asMap(map), []))
-    expect(map.fitBoundsCalls).toHaveLength(1)
-  })
-
-  it('defers the bounds fit to the load event when the style is not ready', () => {
+  it('fits the PNW bounds as soon as the map exists', () => {
     const map = new FakeMap()
     map.styleLoaded = false
     renderHook(() => useMapViewport(asMap(map), []))
-
-    expect(map.fitBoundsCalls).toHaveLength(0)
-    act(() => map.emit('load'))
     expect(map.fitBoundsCalls).toHaveLength(1)
   })
 

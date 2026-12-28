@@ -180,7 +180,7 @@ export interface Conditions {
 	"_landscape": string
 	/** `@media (orientation: portrait)` */
 	"_portrait": string
-	/** `.dark &` */
+	/** `@media (prefers-color-scheme: dark)` */
 	"_dark": string
 	/** `.light &` */
 	"_light": string

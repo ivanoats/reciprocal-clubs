@@ -31,3 +31,15 @@ export const clubMatchesFilters = (club: Club, filters: ClubFilters): boolean =>
   const searchable = [club.name, club.region, club.address].map(normalizeText).join(' ')
   return searchable.includes(queryFilter)
 }
+
+// The source data records 0 when it has no distance for a club.
+export const hasKnownDistance = (club: Club): boolean => club.distanceNm > 0
+
+export const formatDistance = (club: Club): string =>
+  hasKnownDistance(club) ? `${club.distanceNm} nm` : 'Distance not listed'
+
+export const compareByDistance = (a: Club, b: Club): number => {
+  const [aKnown, bKnown] = [hasKnownDistance(a), hasKnownDistance(b)]
+  if (aKnown !== bKnown) return aKnown ? -1 : 1
+  return a.distanceNm - b.distanceNm
+}

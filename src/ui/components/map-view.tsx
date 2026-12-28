@@ -4,12 +4,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import { createNoaaProtocol } from '@/ui/noaa-tiles'
 
-import type { Club } from '@/domain/club'
+import { formatDistance, type Club } from '@/domain/club'
 import {
   type MapMode,
   SOURCE_ID,
   CLUSTER_LAYER_ID,
   CLUSTER_COUNT_LAYER_ID,
+  CLUB_COLOR,
   CLUB_LAYER_ID,
   INITIAL_CENTER,
 } from '@/ui/map-constants'
@@ -31,7 +32,7 @@ const buildFeatureCollection = (clubs: Club[]) => ({
   type: 'FeatureCollection' as const,
   features: clubs.map((club) => ({
     type: 'Feature' as const,
-    properties: { name: club.name, region: club.region, distanceNm: club.distanceNm },
+    properties: { name: club.name, region: club.region, distance: formatDistance(club) },
     geometry: {
       type: 'Point' as const,
       coordinates: [club.longitude, club.latitude] as [number, number],
@@ -52,9 +53,11 @@ const addClubLayers = (map: maplibregl.Map, data: ReturnType<typeof buildFeature
       source: SOURCE_ID,
       filter: ['has', 'point_count'],
       paint: {
-        'circle-color': '#0e7490',
+        'circle-color': CLUB_COLOR,
         'circle-radius': ['step', ['get', 'point_count'], 18, 12, 24, 32, 30],
-        'circle-opacity': 0.8,
+        'circle-opacity': 0.9,
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': 2,
       },
     })
   }
@@ -82,7 +85,7 @@ const addClubLayers = (map: maplibregl.Map, data: ReturnType<typeof buildFeature
       source: SOURCE_ID,
       filter: ['!', ['has', 'point_count']],
       paint: {
-        'circle-color': '#0891b2',
+        'circle-color': CLUB_COLOR,
         'circle-stroke-color': '#ffffff',
         'circle-stroke-width': 2,
         'circle-radius': 7,
@@ -137,6 +140,7 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
       zoom: 4.5,
       cancelPendingTileRequestsWhileZooming: false,
     })
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left')
     mapRef.current = map
     setMap(map)
 
@@ -170,11 +174,11 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
         if (!feature || feature.geometry.type !== 'Point') return
         const name = typeof feature.properties?.name === 'string' ? feature.properties.name : undefined
         const region = typeof feature.properties?.region === 'string' ? feature.properties.region : ''
-        const distance = typeof feature.properties?.distanceNm === 'number' ? feature.properties.distanceNm : ''
+        const distance = typeof feature.properties?.distance === 'string' ? feature.properties.distance : ''
         if (!name) return
         new maplibregl.Popup({ offset: 12 })
           .setLngLat(feature.geometry.coordinates as [number, number])
-          .setHTML(`<strong>${name}</strong><br/>${region}<br/>${distance} nm`)
+          .setHTML(`<strong>${name}</strong><br/>${region}<br/>${distance}`)
           .addTo(map)
         onSelectClubRef.current?.(name)
       })
@@ -240,12 +244,14 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
           gap: '1',
           rounded: 'full',
           border: '1px solid',
-          borderColor: 'borderSubtle',
-          bg: 'var(--colors-bg-surface, white)',
-          color: 'var(--colors-text-primary, #0f172a)',
+          borderColor: 'border',
+          bg: 'surface.200',
+          color: 'ink',
           p: '1',
           boxShadow: 'md',
           opacity: 0.98,
+          '& button': { minH: '44px' },
+          '& button[aria-pressed=true]': { bg: 'accent', color: 'accent.ink' },
         })}
       >
         <button
@@ -256,8 +262,8 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             py: '1.5',
             fontSize: 'sm',
             fontWeight: '600',
-            color: mapMode === 'nautical' ? 'textPrimary' : 'textMuted',
-            bg: mapMode === 'nautical' ? 'var(--colors-bg-canvas, #e2e8f0)' : 'bgSurface',
+            color: mapMode === 'nautical' ? 'ink' : 'ink.muted',
+            bg: mapMode === 'nautical' ? 'surface.100' : 'surface.200',
             boxShadow: mapMode === 'nautical' ? 'sm' : 'none',
           })}
           onClick={() => setMapMode('nautical')}
@@ -274,8 +280,8 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             py: '1.5',
             fontSize: 'sm',
             fontWeight: '600',
-            color: mapMode === 'standard' ? 'textPrimary' : 'textMuted',
-            bg: mapMode === 'standard' ? 'var(--colors-bg-canvas, #e2e8f0)' : 'bgSurface',
+            color: mapMode === 'standard' ? 'ink' : 'ink.muted',
+            bg: mapMode === 'standard' ? 'surface.100' : 'surface.200',
             boxShadow: mapMode === 'standard' ? 'sm' : 'none',
           })}
           onClick={() => setMapMode('standard')}
@@ -292,8 +298,8 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             py: '1.5',
             fontSize: 'sm',
             fontWeight: '600',
-            color: mapMode === 'wmts' ? 'textPrimary' : 'textMuted',
-            bg: mapMode === 'wmts' ? 'var(--colors-bg-canvas, #e2e8f0)' : 'bgSurface',
+            color: mapMode === 'wmts' ? 'ink' : 'ink.muted',
+            bg: mapMode === 'wmts' ? 'surface.100' : 'surface.200',
             boxShadow: mapMode === 'wmts' ? 'sm' : 'none',
           })}
           onClick={() => setMapMode('wmts')}
@@ -315,12 +321,12 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             zIndex: 1,
             rounded: 'md',
             border: '1px solid',
-            borderColor: 'borderSubtle',
-            bg: 'var(--colors-bg-surface, white)',
+            borderColor: 'border',
+            bg: 'surface.200',
             px: '2.5',
             py: '1.5',
             fontSize: 'xs',
-            color: 'var(--colors-text-muted, #334155)',
+            color: 'ink.muted',
             boxShadow: 'sm',
             opacity: 0.96,
           })}
@@ -343,12 +349,12 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             zIndex: 1,
             rounded: 'md',
             border: '1px solid',
-            borderColor: 'borderSubtle',
-            bg: 'bgSurface',
+            borderColor: 'border',
+            bg: 'surface.200',
             px: '2.5',
             py: '1.5',
             fontSize: 'xs',
-            color: 'textMuted',
+            color: 'ink.muted',
             boxShadow: 'sm',
             opacity: 0.96,
           })}
@@ -359,7 +365,7 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
 
       <div
         aria-label="Club map"
-        className={css({ w: 'full', h: 'full', bg: 'bgCanvas' })}
+        className={css({ w: 'full', h: 'full', bg: 'surface.100' })}
         ref={containerRef}
         role="region"
       />

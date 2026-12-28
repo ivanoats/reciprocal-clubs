@@ -1,4 +1,4 @@
-import { clubMatchesFilters, type Club, type ClubFilters } from '@/domain/club'
+import { clubMatchesFilters, compareByDistance, type Club, type ClubFilters } from '@/domain/club'
 
 import type { ClubRepository } from '../ports/club-repository'
 
@@ -10,6 +10,6 @@ export class GetClubsUseCase {
 
     return clubs
       .filter((club) => clubMatchesFilters(club, filters))
-      .sort((a, b) => a.distanceNm - b.distanceNm)
+      .sort(compareByDistance)
   }
 }

@@ -19,5 +19,7 @@ interface StackPatternFn {
   raw: (styles?: StackStyles) => SystemStyleObject
 }
 
-
+/**
+ * Vertical (or horizontal) flow with a spacing-token gap.
+ */
 export declare const stack: StackPatternFn;

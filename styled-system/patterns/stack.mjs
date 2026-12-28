@@ -4,16 +4,9 @@ import { css } from '../css/index.mjs';
 const stackConfig = {
 transform(props) {
   const { align, justify, direction, gap, ...rest } = props;
-  return {
-    display: "flex",
-    flexDirection: direction,
-    alignItems: align,
-    justifyContent: justify,
-    gap,
-    ...rest
-  };
+  return { display: "flex", flexDirection: direction, alignItems: align, justifyContent: justify, gap, ...rest };
 },
-defaultValues:{direction:'column',gap:'8px'}}
+defaultValues:{direction:'column',gap:'4'}}
 
 export const getStackStyle = (styles = {}) => {
   const _styles = getPatternStyles(stackConfig, styles)

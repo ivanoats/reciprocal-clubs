@@ -6,5 +6,7 @@ import type { DistributiveOmit } from '../types/system-types';
 
 export interface StackProps extends StackProperties, DistributiveOmit<HTMLStyledProps<'div'>, keyof StackProperties > {}
 
-
+/**
+ * Vertical (or horizontal) flow with a spacing-token gap.
+ */
 export declare const Stack: FunctionComponent<StackProps>
