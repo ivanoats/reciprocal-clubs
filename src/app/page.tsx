@@ -2,6 +2,8 @@ import { GetClubsUseCase } from '@/application/use-cases/get-clubs'
 import { GeoJsonClubRepository } from '@/adapters/repositories/geojson-club-repository'
 import { ClubExplorer } from '@/ui/components/club-explorer'
 import { ClubFilters } from '@/ui/components/club-filters'
+import { CompassIcon } from '@/ui/components/icons'
+import { countByRegion } from '@/domain/club'
 import { css } from '../../styled-system/css'
 import { container, stack } from '../../styled-system/patterns'
 
@@ -18,7 +20,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   })
 
   const allClubs = await useCase.execute()
-  const regions = Array.from(new Set(allClubs.map((club) => club.region))).sort()
+  const regionCounts = countByRegion(allClubs)
+  const regions = Object.keys(regionCounts).sort((a, b) => a.localeCompare(b))
   const selectedClubName = clubs.find((club) => club.name === params.club)?.name
 
   return (
@@ -26,6 +29,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <header className={stack({ gap: '2', mb: '6' })}>
         <h1
           className={css({
+            display: 'flex',
+            alignItems: 'center',
+            gap: '3',
             fontSize: { base: 'displayMd', md: 'displayLg' },
             lineHeight: { base: 'displayMd', md: 'displayLg' },
             fontWeight: '700',
@@ -33,7 +39,20 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             textWrap: 'balance',
           })}
         >
-          STYC Reciprocal Clubs
+          <span
+            className={css({
+              display: 'grid',
+              placeItems: 'center',
+              flexShrink: 0,
+              boxSize: { base: '10', md: '12' },
+              borderRadius: 'md',
+              bg: 'accent',
+              color: 'accent.ink',
+            })}
+          >
+            <CompassIcon className={css({ boxSize: { base: '28px', md: '34px' } })} />
+          </span>
+          <span>STYC Reciprocal Clubs</span>
         </h1>
         <p className={css({ color: 'ink.muted', maxW: '65ch' })}>
           {allClubs.length} yacht clubs with reciprocal privileges for Sloop Tavern Yacht Club members. Contact a club
@@ -49,7 +68,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           selectedRegion={params.region}
         />
 
-        <ClubExplorer clubs={clubs} initialSelectedClubName={selectedClubName} totalClubs={allClubs.length} />
+        <ClubExplorer
+          clubs={clubs}
+          initialSelectedClubName={selectedClubName}
+          regionCounts={regionCounts}
+          totalClubs={allClubs.length}
+        />
       </main>
 
       <footer

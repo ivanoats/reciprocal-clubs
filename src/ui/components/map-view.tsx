@@ -26,6 +26,29 @@ type MapViewProps = {
   onSelectClub?: (clubName: string) => void
 }
 
+const MAP_MODES: { mode: MapMode; label: string }[] = [
+  { mode: 'nautical', label: 'Chart' },
+  { mode: 'standard', label: 'Standard' },
+  { mode: 'wmts', label: 'SeaMarks' },
+]
+
+// Builds nodes rather than an HTML string, so club data can never run as markup.
+const buildPopupContent = (name: string, region: string, distance: string): HTMLElement => {
+  const line = (text: string, className: string) => {
+    const element = document.createElement('p')
+    element.className = className
+    element.textContent = text
+    return element
+  }
+  const content = document.createElement('div')
+  content.append(
+    line(name, css({ fontWeight: '700' })),
+    line(region, css({ color: 'ink.muted' })),
+    line(distance, css({ fontWeight: '600', color: 'accent', fontVariantNumeric: 'tabular-nums' })),
+  )
+  return content
+}
+
 let hasRegisteredPmtilesProtocol = false
 
 const buildFeatureCollection = (clubs: Club[]) => ({
@@ -178,7 +201,7 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
         if (!name) return
         new maplibregl.Popup({ offset: 12 })
           .setLngLat(feature.geometry.coordinates as [number, number])
-          .setHTML(`<strong>${name}</strong><br/>${region}<br/>${distance}`)
+          .setDOMContent(buildPopupContent(name, region, distance))
           .addTo(map)
         onSelectClubRef.current?.(name)
       })
@@ -254,60 +277,25 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
           '& button[aria-pressed=true]': { bg: 'accent', color: 'accent.ink' },
         })}
       >
-        <button
-          className={css({
-            cursor: 'pointer',
-            rounded: 'full',
-            px: '3',
-            py: '1.5',
-            fontSize: 'sm',
-            fontWeight: '600',
-            color: mapMode === 'nautical' ? 'ink' : 'ink.muted',
-            bg: mapMode === 'nautical' ? 'surface.100' : 'surface.200',
-            boxShadow: mapMode === 'nautical' ? 'sm' : 'none',
-          })}
-          onClick={() => setMapMode('nautical')}
-          aria-pressed={mapMode === 'nautical'}
-          type="button"
-        >
-          Chart
-        </button>
-        <button
-          className={css({
-            cursor: 'pointer',
-            rounded: 'full',
-            px: '3',
-            py: '1.5',
-            fontSize: 'sm',
-            fontWeight: '600',
-            color: mapMode === 'standard' ? 'ink' : 'ink.muted',
-            bg: mapMode === 'standard' ? 'surface.100' : 'surface.200',
-            boxShadow: mapMode === 'standard' ? 'sm' : 'none',
-          })}
-          onClick={() => setMapMode('standard')}
-          aria-pressed={mapMode === 'standard'}
-          type="button"
-        >
-          Standard
-        </button>
-        <button
-          className={css({
-            cursor: 'pointer',
-            rounded: 'full',
-            px: '3',
-            py: '1.5',
-            fontSize: 'sm',
-            fontWeight: '600',
-            color: mapMode === 'wmts' ? 'ink' : 'ink.muted',
-            bg: mapMode === 'wmts' ? 'surface.100' : 'surface.200',
-            boxShadow: mapMode === 'wmts' ? 'sm' : 'none',
-          })}
-          onClick={() => setMapMode('wmts')}
-          aria-pressed={mapMode === 'wmts'}
-          type="button"
-        >
-          SeaMarks
-        </button>
+        {MAP_MODES.map(({ mode, label }) => (
+          <button
+            aria-pressed={mapMode === mode}
+            className={css({
+              cursor: 'pointer',
+              rounded: 'full',
+              px: '3',
+              py: '1.5',
+              fontSize: 'sm',
+              fontWeight: '600',
+              color: 'ink.muted',
+            })}
+            key={mode}
+            onClick={() => setMapMode(mode)}
+            type="button"
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       {mapMode === 'nautical' ? (

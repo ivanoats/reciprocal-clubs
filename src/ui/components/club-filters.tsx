@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { css } from '../../../styled-system/css'
 import { stack } from '../../../styled-system/patterns'
 import { button, fieldInput } from '../../../styled-system/recipes'
+import { SearchIcon } from './icons'
 
 type ClubFiltersProps = {
   selectedRegion?: string
@@ -36,15 +37,27 @@ export const ClubFilters = ({ selectedRegion, query, regions }: ClubFiltersProps
         <label className={labelClass} htmlFor="club-search">
           Search
         </label>
-        <input
-          className={fieldInput()}
-          defaultValue={query}
-          enterKeyHint="search"
-          id="club-search"
-          name="q"
-          placeholder="Search by club, region, or address"
-          type="search"
-        />
+        <div className={css({ position: 'relative' })}>
+          <SearchIcon
+            className={css({
+              position: 'absolute',
+              left: '3',
+              top: '50%',
+              translate: '0 -50%',
+              color: 'ink.muted',
+              pointerEvents: 'none',
+            })}
+          />
+          <input
+            className={`${fieldInput()} ${css({ pl: '38px' })}`}
+            defaultValue={query}
+            enterKeyHint="search"
+            id="club-search"
+            name="q"
+            placeholder="Search by club, region, or address"
+            type="search"
+          />
+        </div>
       </div>
       <div className={stack({ gap: '1' })}>
         <label className={labelClass} htmlFor="club-region">

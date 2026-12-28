@@ -32,6 +32,12 @@ export const clubMatchesFilters = (club: Club, filters: ClubFilters): boolean =>
   return searchable.includes(queryFilter)
 }
 
+export const countByRegion = (clubs: Club[]): Record<string, number> => {
+  const counts: Record<string, number> = {}
+  for (const { region } of clubs) counts[region] = (counts[region] ?? 0) + 1
+  return counts
+}
+
 // The source data records 0 when it has no distance for a club.
 export const hasKnownDistance = (club: Club): boolean => club.distanceNm > 0
 
