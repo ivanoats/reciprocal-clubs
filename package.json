@@ -22,7 +22,8 @@
     "nautical:pmtiles:serve": "pmtiles serve data/nautical-charts/pmtiles --port 8081",
     "nautical:pmtiles:upload:r2": "bash scripts/upload-pmtiles-to-r2.sh",
     "release": "semantic-release",
-    "prepare": "panda codegen && husky"
+    "codegen": "panda codegen",
+    "prepare": "npm run codegen && husky"
   },
   "dependencies": {
     "@ark-ui/react": "^4.9.1",
