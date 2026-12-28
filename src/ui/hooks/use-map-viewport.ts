@@ -46,7 +46,7 @@ export const useMapViewport = (
   useEffect(() => {
     if (!map) return
 
-    const apply = () => {
+    const highlight = () => {
       if (!map.getLayer(CLUB_LAYER_ID)) return
 
       map.setPaintProperty(CLUB_LAYER_ID, 'circle-color', [
@@ -55,7 +55,10 @@ export const useMapViewport = (
         '#f97316',
         '#0891b2',
       ])
+    }
 
+    const apply = () => {
+      highlight()
       const selectedClub = clubs.find((c) => c.name === selectedClubName)
       if (!selectedClub) return
 
@@ -66,11 +69,14 @@ export const useMapViewport = (
       })
     }
 
-    if (!map.getLayer(CLUB_LAYER_ID)) {
-      map.once('load', apply)
-      return
+    // A style replacement recreates the marker layer. Keep the current viewport.
+    map.on('style.load', highlight)
+    if (map.getLayer(CLUB_LAYER_ID)) apply()
+    else map.once('load', apply)
+    return () => {
+      map.off('style.load', highlight)
+      map.off('load', apply)
     }
-    apply()
   }, [clubs, map, selectedClubName])
 
   return { zoom }

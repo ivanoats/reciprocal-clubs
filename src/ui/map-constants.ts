@@ -14,6 +14,8 @@ export const CHART_BOUNDS: [number, number, number, number] = [-129.917222, 47.0
 export const CHART_MIN_ZOOM = 0
 export const CHART_MAX_ZOOM = 16
 export const CHART_DETAIL_MIN_ZOOM = 12
+// Below this zoom, NOAA tiles are coarse outlines that hide Seamap's detail.
+export const NOAA_MIN_ZOOM = 9.5
 
 export const SOFT_FALLBACK_TIMEOUT_MS = 8000
 export const HARD_FALLBACK_TIMEOUT_MS = 18000

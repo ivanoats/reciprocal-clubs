@@ -100,6 +100,7 @@ const clubs: Club[] = [
 
 beforeEach(() => {
   mapInstances.length = 0
+  vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
   vi.stubGlobal(
     'ResizeObserver',
     class {
@@ -112,6 +113,8 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 describe('MapView nautical panning', () => {
@@ -122,6 +125,7 @@ describe('MapView nautical panning', () => {
     const map = mapInstances[0]
 
     act(() => {
+      map.emit('style.load')
       map.emit('load')
     })
 
@@ -176,6 +180,7 @@ describe('MapView style swap', () => {
     const map = mapInstances[0]
 
     act(() => {
+      map.emit('style.load')
       map.emit('load')
     })
 
@@ -188,5 +193,69 @@ describe('MapView style swap', () => {
     })
 
     expect(map.setStyle).toHaveBeenCalled()
+  })
+})
+
+const seamapResponse = () => new Response(JSON.stringify({
+  version: 8, glyphs: 'fonts', sources: { seamap: { type: 'vector' } },
+  layers: [{ id: 'sea', type: 'background' }],
+}))
+
+describe('Seamap loading', () => {
+  it('switches to Seamap and restores club layers above NOAA', async () => {
+    vi.mocked(fetch).mockResolvedValue(seamapResponse())
+    render(<MapView clubs={clubs} />)
+    const map = mapInstances[0]
+    await waitFor(() => expect(map.setStyle).toHaveBeenCalledTimes(1))
+    expect(map.setStyle.mock.calls[0][0].layers.map(({ id }: { id: string }) => id))
+      .toEqual(['sea', 'nautical-base-0'])
+    act(() => map.emit('style.load'))
+    expect(map.addLayer).toHaveBeenCalledWith(expect.objectContaining({ id: 'unclustered-club' }))
+  })
+
+  it('keeps OSM and NOAA when the style request fails', async () => {
+    vi.mocked(fetch).mockResolvedValue(new Response(null, { status: 503 }))
+    render(<MapView clubs={clubs} />)
+    await screen.findByText(/Seamap unavailable/)
+    const map = mapInstances[0]
+    expect(map.setStyle).not.toHaveBeenCalled()
+    expect(map.options).toMatchObject({ style: { sources: { osm: {}, 'noaa-0': {} } } })
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('returns to OSM with club layers when MapLibre rejects the Seamap style', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.mocked(fetch).mockResolvedValue(seamapResponse())
+    render(<MapView clubs={clubs} />)
+    const map = mapInstances[0]
+    await waitFor(() => expect(map.setStyle).toHaveBeenCalledTimes(1))
+
+    act(() => map.emit('error', { error: new Error('unknown property') }))
+
+    await screen.findByText(/Seamap unavailable/)
+    expect(map.setStyle).toHaveBeenCalledTimes(2)
+    expect(map.setStyle.mock.calls[1][0].sources).toHaveProperty('osm')
+    act(() => map.emit('style.load'))
+    expect(map.addLayer).toHaveBeenCalledWith(expect.objectContaining({ id: 'unclustered-club' }))
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps Seamap when an error arrives after the style has loaded', async () => {
+    vi.mocked(fetch).mockResolvedValue(seamapResponse())
+    render(<MapView clubs={clubs} />)
+    const map = mapInstances[0]
+    await waitFor(() => expect(map.setStyle).toHaveBeenCalledTimes(1))
+    act(() => map.emit('style.load'))
+    act(() => map.emit('error', { error: new Error('tile failed') }))
+    expect(map.setStyle).toHaveBeenCalledTimes(1)
+    expect(screen.queryByText(/Seamap unavailable/)).toBeNull()
+  })
+
+  it.each([[9.4, false], [9.5, true]])('labels NOAA only where it is drawn (zoom %s)', (zoom, shown) => {
+    render(<MapView clubs={clubs} />)
+    const map = mapInstances[0]
+    map.getZoom.mockReturnValue(zoom)
+    act(() => map.emit('zoom'))
+    expect(screen.queryByText(/NOAA \(US\)/) !== null).toBe(shown)
   })
 })
