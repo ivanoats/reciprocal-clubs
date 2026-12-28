@@ -6,8 +6,8 @@ type IconProps = {
   className?: string
 }
 
-// Every icon here sits next to text that already says the same thing, so all of
-// them are hidden from assistive technology.
+// Every icon here sits next to text, or inside a labelled control, that already
+// says the same thing, so all of them are hidden from assistive technology.
 const Icon = ({ className, children }: IconProps & { children: ReactNode }) => (
   <svg
     aria-hidden="true"
@@ -37,6 +37,13 @@ export const SearchIcon = ({ className }: IconProps) => (
   <Icon className={className}>
     <circle cx="11" cy="11" r="7" />
     <path d="m20 20-4-4" />
+  </Icon>
+)
+
+export const ContrastIcon = ({ className }: IconProps) => (
+  <Icon className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 2a10 10 0 0 0 0 20Z" fill="currentColor" stroke="none" />
   </Icon>
 )
 
