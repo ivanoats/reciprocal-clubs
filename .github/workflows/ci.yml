@@ -23,7 +23,7 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Generate styled-system
-        run: npx panda codegen
+        run: npm run codegen
 
       - name: Lint markdown
         run: npx markdownlint-cli "**/*.md" --ignore node_modules
