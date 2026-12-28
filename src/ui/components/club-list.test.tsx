@@ -55,4 +55,41 @@ describe('ClubList', () => {
     render(<ClubList clubs={[]} totalClubs={68} />)
     expect(screen.getByText(/No clubs match/)).not.toBeNull()
   })
+
+  it('links to the rest of the region from an open club', () => {
+    render(
+      <ClubList
+        clubs={clubs}
+        regionCounts={{ 'Puget Sound North': 7 }}
+        selectedClubName="Port Madison Yacht Club"
+        totalClubs={68}
+      />,
+    )
+    expect(screen.getByRole('link', { name: 'See all 7 clubs in Puget Sound North' }).getAttribute('href')).toBe(
+      '/?region=Puget%20Sound%20North',
+    )
+  })
+
+  it('leaves the region link out when it would change nothing', () => {
+    const { rerender } = render(
+      <ClubList
+        clubs={clubs}
+        regionCounts={{ 'Puget Sound North': 2 }}
+        selectedClubName="Port Madison Yacht Club"
+        totalClubs={68}
+      />,
+    )
+    expect(screen.queryByRole('link', { name: /See all/ })).toBeNull()
+
+    const loneClub = { ...club('Hawaii Yacht Club', 2400), region: 'Hawaii' }
+    rerender(
+      <ClubList
+        clubs={[...clubs, loneClub]}
+        regionCounts={{ 'Puget Sound North': 7, Hawaii: 1 }}
+        selectedClubName="Hawaii Yacht Club"
+        totalClubs={68}
+      />,
+    )
+    expect(screen.queryByRole('link', { name: /See all/ })).toBeNull()
+  })
 })

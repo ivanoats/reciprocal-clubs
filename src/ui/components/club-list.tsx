@@ -8,10 +8,12 @@ import { css } from '../../../styled-system/css'
 import { stack } from '../../../styled-system/patterns'
 import { card } from '../../../styled-system/recipes'
 import { ClubDetails } from './club-details'
+import { WaveEdge } from './icons'
 
 type ClubListProps = {
   clubs: Club[]
   totalClubs: number
+  regionCounts?: Record<string, number>
   selectedClubName?: string
   onSelectClub?: (clubName: string | undefined) => void
 }
@@ -19,8 +21,14 @@ type ClubListProps = {
 const countLabel = (shown: number, total: number): string =>
   shown === total ? `${total} clubs` : `${shown} of ${total} clubs`
 
-export const ClubList = ({ clubs, totalClubs, selectedClubName, onSelectClub }: ClubListProps) => {
+export const ClubList = ({ clubs, totalClubs, regionCounts = {}, selectedClubName, onSelectClub }: ClubListProps) => {
   const selectedRowRef = useRef<HTMLLIElement | null>(null)
+
+  // Offers a club's region only when that would show something other than this list.
+  const regionTotalFor = (region: string): number | undefined => {
+    const isAlreadyShown = clubs.length === regionCounts[region] && clubs.every((club) => club.region === region)
+    return isAlreadyShown ? undefined : regionCounts[region]
+  }
 
   // Picking a marker can select a row that is far down the list.
   useEffect(() => {
@@ -80,18 +88,20 @@ export const ClubList = ({ clubs, totalClubs, selectedClubName, onSelectClub }: 
                       py: '3',
                       textAlign: 'left',
                       cursor: 'pointer',
-                      _hover: { bg: 'surface.100' },
-                      _focusVisible: { outlineOffset: '-2px' },
+                      bg: isSelected ? 'accent' : 'transparent',
+                      color: isSelected ? 'accent.ink' : 'ink',
+                      _hover: { bg: isSelected ? 'accent' : 'surface.100' },
+                      _focusVisible: {
+                        outlineOffset: isSelected ? '-4px' : '-2px',
+                        // The amber focus ring is too close to the green to see.
+                        outlineColor: isSelected ? 'accent.ink' : 'focusRing',
+                      },
                     })}
                     onClick={() => onSelectClub?.(isSelected ? undefined : club.name)}
                     type="button"
                   >
                     <span
-                      className={css({
-                        fontWeight: '600',
-                        overflowWrap: 'anywhere',
-                        color: isSelected ? 'accent' : 'ink',
-                      })}
+                      className={css({ fontWeight: '600', overflowWrap: 'anywhere' })}
                     >
                       {club.name}
                     </span>
@@ -100,12 +110,23 @@ export const ClubList = ({ clubs, totalClubs, selectedClubName, onSelectClub }: 
                     >
                       {formatDistance(club)}
                     </span>
-                    <span className={css({ color: 'ink.muted', fontSize: 'bodySm', lineHeight: 'bodySm' })}>
+                    <span
+                      className={css({
+                        color: isSelected ? 'accent.ink' : 'ink.muted',
+                        fontSize: 'bodySm',
+                        lineHeight: 'bodySm',
+                      })}
+                    >
                       {club.region}
                     </span>
                   </button>
                 </h3>
-                {isSelected ? <ClubDetails club={club} id={detailsId} /> : null}
+                {isSelected ? (
+                  <>
+                    <WaveEdge className={css({ color: 'accent' })} />
+                    <ClubDetails club={club} id={detailsId} regionTotal={regionTotalFor(club.region)} />
+                  </>
+                ) : null}
               </li>
             )
           })}

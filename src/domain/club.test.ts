@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { clubMatchesFilters, compareByDistance, formatDistance, type Club } from './club'
+import { clubMatchesFilters, compareByDistance, countByRegion, formatDistance, type Club } from './club'
 
 const sampleClub: Club = {
   name: 'Anacortes Yacht Club',
@@ -12,6 +12,13 @@ const sampleClub: Club = {
   longitude: -122.605,
   latitude: 48.5125,
 }
+
+describe('countByRegion', () => {
+  it('counts the clubs in each region', () => {
+    const other = { ...sampleClub, region: 'Hawaii' }
+    expect(countByRegion([sampleClub, other, sampleClub])).toEqual({ 'Northern Inland Waters': 2, Hawaii: 1 })
+  })
+})
 
 describe('clubMatchesFilters', () => {
   it('matches exact region in a case-insensitive way', () => {

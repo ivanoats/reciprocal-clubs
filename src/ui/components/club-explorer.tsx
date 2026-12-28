@@ -22,10 +22,11 @@ const MapView = dynamic(() => import('./map-view').then((mod) => mod.MapView), {
 type ClubExplorerProps = {
   clubs: Club[]
   totalClubs: number
+  regionCounts: Record<string, number>
   initialSelectedClubName?: string
 }
 
-export const ClubExplorer = ({ clubs, totalClubs, initialSelectedClubName }: ClubExplorerProps) => {
+export const ClubExplorer = ({ clubs, totalClubs, regionCounts, initialSelectedClubName }: ClubExplorerProps) => {
   const [selectedClubName, setSelectedClubName] = useState<string | undefined>(initialSelectedClubName)
   // On phones the map runs edge to edge and stays in view while the list
   // scrolls under it, unless the screen is too short to share.
@@ -76,6 +77,7 @@ export const ClubExplorer = ({ clubs, totalClubs, initialSelectedClubName }: Clu
       <ClubList
         clubs={clubs}
         onSelectClub={setSelectedClubName}
+        regionCounts={regionCounts}
         selectedClubName={selectedClubName}
         totalClubs={totalClubs}
       />

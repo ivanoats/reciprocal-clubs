@@ -2,9 +2,10 @@ import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Club } from '@/domain/club'
-import { CHART_DETAIL_MIN_ZOOM } from '@/ui/map-constants'
+import { CHART_DETAIL_MIN_ZOOM, CLUB_LAYER_ID } from '@/ui/map-constants'
 
 const mapInstances: MockMap[] = []
+const popupContents: HTMLElement[] = []
 
 class MockMap {
   handlers: Record<string, Array<(event?: unknown) => void>> = {}
@@ -19,7 +20,13 @@ class MockMap {
   remove = vi.fn()
   resize = vi.fn()
   addControl = vi.fn()
-  on = vi.fn((type: string, handler: (event?: unknown) => void) => {
+  layerHandlers: Record<string, (event: unknown) => void> = {}
+  on = vi.fn((type: string, ...args: unknown[]) => {
+    if (typeof args[0] === 'string') {
+      this.layerHandlers[`${type}:${args[0]}`] = args[1] as (event: unknown) => void
+      return
+    }
+    const handler = args[0] as (event?: unknown) => void
     ;(this.handlers[type] ??= []).push(handler)
   })
   off = vi.fn((type: string, handler: (event?: unknown) => void) => {
@@ -56,7 +63,8 @@ vi.mock('maplibre-gl', () => {
       return this
     }
 
-    setHTML() {
+    setDOMContent(content: HTMLElement) {
+      popupContents.push(content)
       return this
     }
 
@@ -204,6 +212,30 @@ const seamapResponse = () => new Response(JSON.stringify({
 }))
 
 describe('Seamap loading', () => {
+  it('selects a clicked club and shows its data as text, never as markup', () => {
+    const onSelectClub = vi.fn()
+    render(<MapView clubs={clubs} onSelectClub={onSelectClub} />)
+    const map = mapInstances[0]
+    act(() => map.emit('load'))
+
+    const name = '<img src=x onerror=alert(1)>'
+    act(() =>
+      map.layerHandlers[`click:${CLUB_LAYER_ID}`]({
+        features: [
+          {
+            geometry: { type: 'Point', coordinates: [-122.5, 47.6] },
+            properties: { name, region: 'Puget Sound North', distance: '6 nm' },
+          },
+        ],
+      }),
+    )
+
+    const popup = popupContents.at(-1)
+    expect(popup?.querySelector('img')).toBeNull()
+    expect(Array.from(popup?.children ?? [], (line) => line.textContent)).toEqual([name, 'Puget Sound North', '6 nm'])
+    expect(onSelectClub).toHaveBeenCalledWith(name)
+  })
+
   it('switches to Seamap and restores club layers above NOAA', async () => {
     vi.mocked(fetch).mockResolvedValue(seamapResponse())
     render(<MapView clubs={clubs} />)
