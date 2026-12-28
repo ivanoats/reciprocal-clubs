@@ -21,7 +21,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
   const allClubs = await useCase.execute()
   const regionCounts = countByRegion(allClubs)
-  const regions = Object.keys(regionCounts).sort()
+  const regions = Object.keys(regionCounts).sort((a, b) => a.localeCompare(b))
   const selectedClubName = clubs.find((club) => club.name === params.club)?.name
 
   return (
@@ -52,7 +52,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           >
             <CompassIcon className={css({ boxSize: { base: '28px', md: '34px' } })} />
           </span>
-          STYC Reciprocal Clubs
+          <span>STYC Reciprocal Clubs</span>
         </h1>
         <p className={css({ color: 'ink.muted', maxW: '65ch' })}>
           {allClubs.length} yacht clubs with reciprocal privileges for Sloop Tavern Yacht Club members. Contact a club
