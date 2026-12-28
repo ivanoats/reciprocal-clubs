@@ -37,9 +37,9 @@
   "devDependencies": {
     "@commitlint/cli": "21.0.2",
     "@commitlint/config-conventional": "21.0.2",
-    "@pandacss/dev": "^1.11.3",
+    "@pandacss/dev": "^1.12.3",
     "@pandacss/preset-base": "^1.12.3",
-    "@pandacss/preset-panda": "^1.11.3",
+    "@pandacss/preset-panda": "^1.12.3",
     "@semantic-release/changelog": "6.0.3",
     "@semantic-release/git": "10.0.1",
     "@semantic-release/npm": "13.1.5",
