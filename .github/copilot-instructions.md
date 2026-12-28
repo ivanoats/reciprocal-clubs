@@ -44,7 +44,7 @@ The `src/` directory will contain the Next.js app following hexagonal architectu
 
 - **Coordinate order**: GeoJSON standard `[longitude, latitude]` (not lat/lon)
 - **Club count**: Exactly 68 active reciprocal clubs in the curated dataset (`clubs.json` and `clubs.csv` contain 175 total clubs including non-reciprocal)
-- **Distance unit**: Nautical miles (`distance_nm`) from Seattle
+- **Distance unit**: Nautical miles (`distance_nm`), straight line from Sloop Tavern Yacht Club at Shilshole Bay
 - **Phone format**: E.164-style, e.g. `+1 360-293-5277`
 - **Regions**: 16 predefined regions (e.g. `"Northern Inland Waters"`, `"Puget Sound South"`, `"Vancouver Area"`) — don't invent new region names
 
@@ -56,7 +56,7 @@ The `src/` directory will contain the Next.js app following hexagonal architectu
   "properties": {
     "name": "Anacortes Yacht Club",
     "region": "Northern Inland Waters",
-    "distance_nm": 58,
+    "distance_nm": 51,
     "website": "http://www.anacortesyachtclub.org",
     "address": "611 T Ave, Anacortes, WA 98221",
     "phone": "+1 360-293-5277"

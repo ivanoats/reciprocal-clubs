@@ -16,7 +16,7 @@
       "properties": {
         "name": "Anacortes Yacht Club",
         "region": "Northern Inland Waters",
-        "distance_nm": 58,
+        "distance_nm": 51,
         "website": "http://www.anacortesyachtclub.org",
         "address": "611 T Ave, Anacortes, WA 98221",
         "phone": "+1 360-293-5277"
@@ -34,7 +34,7 @@
       "properties": {
         "name": "Astoria Yacht Club",
         "region": "Columbia River",
-        "distance_nm": 124,
+        "distance_nm": 107,
         "website": "http://www.astoriayachtclub.com",
         "address": "10 Pier 1 Ste 103, Astoria, OR 97103",
         "phone": "+1 503-610-3274"
@@ -52,7 +52,7 @@
       "properties": {
         "name": "Bellevue Yacht Club",
         "region": "Seattle Area",
-        "distance_nm": 12,
+        "distance_nm": 11,
         "website": "http://www.bellevueyachtclub.com",
         "address": "3911 Lake Washington Blvd SE, Bellevue, WA 98006",
         "phone": "+1 206-914-6562"
@@ -70,7 +70,7 @@
       "properties": {
         "name": "Bellingham Yacht Club",
         "region": "Northern Inland Waters",
-        "distance_nm": 75,
+        "distance_nm": 65,
         "website": "http://www.byc.org ",
         "address": "2625 S Harbor Loop Dr, Bellingham, WA 98225",
         "phone": "+1 360-733-7390"
@@ -88,7 +88,7 @@
       "properties": {
         "name": "Birch Bay Village Yacht Club",
         "region": "Northern Inland Waters",
-        "distance_nm": 88,
+        "distance_nm": 77,
         "website": "http://www.bbvyc.org",
         "address": "Birch Bay Village, Blaine, WA 98230",
         "phone": null
@@ -106,7 +106,7 @@
       "properties": {
         "name": "Cathlamet Yacht Club",
         "region": "Columbia River",
-        "distance_nm": 112,
+        "distance_nm": 97,
         "website": "http://cathlametyachtclub.org",
         "address": "500 2nd St, Cathlamet, WA 98612",
         "phone": "+1 360-795-3501"
@@ -124,7 +124,7 @@
       "properties": {
         "name": "Channel Islands Yacht Club",
         "region": "Southern California",
-        "distance_nm": 949,
+        "distance_nm": 824,
         "website": "http://www.ciyc.com",
         "address": "4100 Harbor Blvd, Oxnard, CA 93035",
         "phone": "+1 805-985-2492"
@@ -142,7 +142,7 @@
       "properties": {
         "name": "Corinthian Yacht Club of Bellingham",
         "region": "Northern Inland Waters",
-        "distance_nm": 75,
+        "distance_nm": 65,
         "website": "http://www.cycbellingham.org",
         "address": "Squalicum Harbor, Bellingham, WA 98225",
         "phone": null
@@ -160,9 +160,9 @@
       "properties": {
         "name": "Corinthian Yacht Club of Tacoma",
         "region": "Puget Sound South",
-        "distance_nm": 30,
+        "distance_nm": 26,
         "website": "http://www.cyct.com",
-        "address": "5624 Marine View Dr, Tacoma, WA 98422",
+        "address": "Dock Street Marina, 1817 Dock St, Tacoma, WA 98421",
         "phone": null
       },
       "geometry": {
@@ -178,7 +178,7 @@
       "properties": {
         "name": "Crescent Beach Yacht Club",
         "region": "Vancouver Area",
-        "distance_nm": 98,
+        "distance_nm": 85,
         "website": "http://www.cbyachtclub.ca",
         "address": "12555 Crescent Rd, Surrey, BC V4A 2P2",
         "phone": "+1 604-538-9559"
@@ -196,7 +196,7 @@
       "properties": {
         "name": "Dagmars Yacht Club",
         "region": "Whidbey & Everett",
-        "distance_nm": 25,
+        "distance_nm": 22,
         "website": "https://dagmarsyc.clubexpress.com/",
         "address": "1870 Ross Ave, Everett, WA 98201",
         "phone": "+1 425-259-6124"
@@ -214,7 +214,7 @@
       "properties": {
         "name": "Day Island Yacht Club",
         "region": "Puget Sound South",
-        "distance_nm": 31,
+        "distance_nm": 27,
         "website": "http://www.dayislandyc.org",
         "address": "2120 91st Ave W, University Place, WA 98466",
         "phone": "+1 253-565-3777"
@@ -232,7 +232,7 @@
       "properties": {
         "name": "Deep Cove Yacht Club",
         "region": "Vancouver Area",
-        "distance_nm": 117,
+        "distance_nm": 101,
         "website": "http://www.deepcoveyc.com",
         "address": "4420 Gallant Ave, North Vancouver, BC V7G 1L2",
         "phone": "+1 604-929-1009"
@@ -250,9 +250,9 @@
       "properties": {
         "name": "Deer Harbor Yacht Club",
         "region": "Northern Inland Waters",
-        "distance_nm": 71,
+        "distance_nm": 61,
         "website": "http://dhyc.org",
-        "address": "Deer Harbor, Orcas Island, WA 98245",
+        "address": "Deer Harbor Marina, 5164 Deer Harbor Rd, Deer Harbor, WA 98243",
         "phone": null
       },
       "geometry": {
@@ -268,7 +268,7 @@
       "properties": {
         "name": "Des Moines Yacht Club",
         "region": "Puget Sound South",
-        "distance_nm": 20,
+        "distance_nm": 17,
         "website": "http://www.desmoinesyachtclub.com",
         "address": "22737 Marine View Dr S, Des Moines, WA 98198",
         "phone": "+1 206-878-7220"
@@ -286,7 +286,7 @@
       "properties": {
         "name": "False Creek Yacht Club",
         "region": "Vancouver Area",
-        "distance_nm": 115,
+        "distance_nm": 100,
         "website": "http://www.fcyc.com",
         "address": "1661 Granville St, Vancouver, BC V6Z 1N3",
         "phone": "+1 604-682-3292"
@@ -304,9 +304,9 @@
       "properties": {
         "name": "Fidalgo Yacht Club",
         "region": "Northern Inland Waters",
-        "distance_nm": 58,
+        "distance_nm": 51,
         "website": "http://www.fidalgoyachtclub.org",
-        "address": "6046 Sands Way, Anacortes, WA 98221",
+        "address": "Cap Sante Marina, 1019 Q Ave, Anacortes, WA 98221",
         "phone": "+1 360-299-9123"
       },
       "geometry": {
@@ -322,9 +322,9 @@
       "properties": {
         "name": "Fircrest Yacht Club",
         "region": "Puget Sound South",
-        "distance_nm": 26,
+        "distance_nm": 23,
         "website": "http://www.fircrestyc.org",
-        "address": "Day Island area, Tacoma, WA",
+        "address": "Breakwater Marina, 5603 N Waterfront Dr, Tacoma, WA 98407",
         "phone": null
       },
       "geometry": {
@@ -340,9 +340,9 @@
       "properties": {
         "name": "Flounder Bay Yacht Club",
         "region": "Northern Inland Waters",
-        "distance_nm": 57,
+        "distance_nm": 50,
         "website": "http://www.FlounderBayYC.com",
-        "address": "Flounder Bay (Skyline), Anacortes, WA 98221",
+        "address": "Skyline Marina, 2400 Skyline Way, Anacortes, WA 98221",
         "phone": null
       },
       "geometry": {
@@ -360,7 +360,7 @@
         "region": "Seattle Area",
         "distance_nm": 2,
         "website": "http://hhycseattle.com",
-        "address": "Seattle, WA",
+        "address": "Fishermen's Terminal, 3919 18th Ave W, Seattle, WA 98119",
         "phone": null
       },
       "geometry": {
@@ -376,7 +376,7 @@
       "properties": {
         "name": "Hood River Yacht Club",
         "region": "Columbia River OR",
-        "distance_nm": 143,
+        "distance_nm": 124,
         "website": "https://hryc.clubexpress.com/",
         "address": "310 E Port Marina Dr, Hood River, OR 97031",
         "phone": null
@@ -394,7 +394,7 @@
       "properties": {
         "name": "Juneau Yacht Club",
         "region": "Inside Passage Alaska",
-        "distance_nm": 0,
+        "distance_nm": 769,
         "website": "http://www.juneauyc.org",
         "address": "1301 Harbor Way, Juneau, AK 99801",
         "phone": "+1 833-323-5111"
@@ -412,9 +412,9 @@
       "properties": {
         "name": "Kingston Cove Yacht Club",
         "region": "Puget Sound North",
-        "distance_nm": 9,
+        "distance_nm": 8,
         "website": "http://kcyc.org",
-        "address": "25815 Washington Blvd NE, Kingston, WA 98346",
+        "address": "Port of Kingston, 25864 Washington Blvd NE, Kingston, WA 98346",
         "phone": "+1 360-297-3371"
       },
       "geometry": {
@@ -430,7 +430,7 @@
       "properties": {
         "name": "La Conner Yacht Club",
         "region": "Puget Sound North",
-        "distance_nm": 49,
+        "distance_nm": 43,
         "website": "http://laconneryc.org",
         "address": "N Second St, La Conner, WA 98257",
         "phone": "+1 360-466-3118"
@@ -448,7 +448,7 @@
       "properties": {
         "name": "Ladysmith Yacht Club",
         "region": "BC Islands",
-        "distance_nm": 113,
+        "distance_nm": 98,
         "website": "http://www.ladysmithyc.bc.ca",
         "address": "901 Gladden Rd, Ladysmith, BC V9G 1K4",
         "phone": "+1 250-245-4521"
@@ -466,7 +466,7 @@
       "properties": {
         "name": "Lahaina Yacht Club",
         "region": "Hawaii",
-        "distance_nm": 2656,
+        "distance_nm": 2308,
         "website": "http://www.lyc.us",
         "address": "835 Front St, Lahaina, HI 96761",
         "phone": "+1 808-661-0191"
@@ -484,7 +484,7 @@
       "properties": {
         "name": "Longview Yacht Club",
         "region": "Columbia River",
-        "distance_nm": 109,
+        "distance_nm": 95,
         "website": "http://www.lyc1932.org",
         "address": "Longview, WA 98632",
         "phone": "+1 360-425-9377"
@@ -502,7 +502,7 @@
       "properties": {
         "name": "Maple Bay Yacht Club",
         "region": "BC Islands",
-        "distance_nm": 95,
+        "distance_nm": 83,
         "website": "http://www.mbyc.ca",
         "address": "6337 Genoa Bay Rd, Duncan, BC V9L 5Y4",
         "phone": "+1 250-746-4521"
@@ -520,7 +520,7 @@
       "properties": {
         "name": "Milltown Sailing Association",
         "region": "Whidbey & Everett",
-        "distance_nm": 24,
+        "distance_nm": 21,
         "website": "http://www.milltownsailing.org",
         "address": "615 Millwright Lp N, Everett, WA 98201",
         "phone": "+1 425-259-5275"
@@ -538,7 +538,7 @@
       "properties": {
         "name": "Multnomah Channel Yacht Club",
         "region": "Columbia River OR",
-        "distance_nm": 136,
+        "distance_nm": 118,
         "website": "http://www.mcyc1.org",
         "address": "50990 Dike Rd, Scappoose, OR 97056",
         "phone": null
@@ -556,7 +556,7 @@
       "properties": {
         "name": "Nanaimo Yacht Club",
         "region": "BC Islands",
-        "distance_nm": 125,
+        "distance_nm": 109,
         "website": "http://www.nanaimoyc.ca",
         "address": "400 Newcastle Ave, Nanaimo, BC V9S 1C7",
         "phone": "+1 250-754-7011"
@@ -574,9 +574,9 @@
       "properties": {
         "name": "Navy Yacht Club - Everett",
         "region": "Whidbey & Everett",
-        "distance_nm": 24,
+        "distance_nm": 21,
         "website": "http://www.navyyachtclubeverett.com",
-        "address": "Naval Station Everett, 2000 W Marine View Dr, Everett, WA 98201",
+        "address": "Port of Everett Marina, 1205 Craftsman Way, Everett, WA 98201",
         "phone": null
       },
       "geometry": {
@@ -592,7 +592,7 @@
       "properties": {
         "name": "Oak Harbor Yacht Club",
         "region": "Whidbey & Everett",
-        "distance_nm": 43,
+        "distance_nm": 38,
         "website": "http://www.ohyc.org",
         "address": "1301 SE Catalina Dr, Oak Harbor, WA 98277",
         "phone": "+1 360-675-1314"
@@ -610,7 +610,7 @@
       "properties": {
         "name": "Oakland Yacht Club",
         "region": "Northern California",
-        "distance_nm": 684,
+        "distance_nm": 594,
         "website": "http://www.oaklandyachtclub.net/",
         "address": "1101 Pacific Marina, Alameda, CA 94501",
         "phone": "+1 510-522-6868"
@@ -628,7 +628,7 @@
       "properties": {
         "name": "Olympia Yacht Club",
         "region": "Puget Sound South",
-        "distance_nm": 50,
+        "distance_nm": 43,
         "website": "https://www.theolympiayachtclub.com/",
         "address": "201 Simmons St NW, Olympia, WA 98501",
         "phone": "+1 360-357-6767"
@@ -646,7 +646,7 @@
       "properties": {
         "name": "Orcas Island Yacht Club",
         "region": "Northern Inland Waters",
-        "distance_nm": 71,
+        "distance_nm": 61,
         "website": "http://oiyc.org",
         "address": "876 Deer Harbor Rd, Eastsound, WA 98245",
         "phone": "+1 360-376-5577"
@@ -664,7 +664,7 @@
       "properties": {
         "name": "Oro Bay Yacht Club",
         "region": "Puget Sound South",
-        "distance_nm": 40,
+        "distance_nm": 35,
         "website": "http://orobayyc.org",
         "address": "13312 Agate Beach Rd, Anderson Island, WA 98303",
         "phone": null
@@ -682,7 +682,7 @@
       "properties": {
         "name": "Point Roberts Marina Resort",
         "region": "Northern Inland Waters",
-        "distance_nm": 94,
+        "distance_nm": 82,
         "website": "http://www.pointrobertsmarina.com",
         "address": "713 Simundson Dr, Point Roberts, WA 98281",
         "phone": "+1 360-945-2255"
@@ -700,7 +700,7 @@
       "properties": {
         "name": "Point Roberts Yacht Club",
         "region": "Northern Inland Waters",
-        "distance_nm": 95,
+        "distance_nm": 82,
         "website": "http://www.pointrobertsyachtclub.com",
         "address": "Point Roberts Marina, Point Roberts, WA 98281",
         "phone": null
@@ -718,7 +718,7 @@
       "properties": {
         "name": "Port Angeles Yacht Club",
         "region": "Olympic & Hood Canal",
-        "distance_nm": 57,
+        "distance_nm": 50,
         "website": "http://www.payc.org",
         "address": "1305 Marine Dr, Port Angeles, WA 98363",
         "phone": "+1 360-457-4132"
@@ -736,7 +736,7 @@
       "properties": {
         "name": "Port Ludlow Yacht Club",
         "region": "Olympic & Hood Canal",
-        "distance_nm": 21,
+        "distance_nm": 18,
         "website": "http://www.plyc.us",
         "address": "55 Heron Rd, Port Ludlow, WA 98365",
         "phone": null
@@ -754,7 +754,7 @@
       "properties": {
         "name": "Port Madison Yacht Club",
         "region": "Puget Sound North",
-        "distance_nm": 6,
+        "distance_nm": 5,
         "website": "http://portmadisonyc.org",
         "address": "8478 NE Hidden Cove Rd, Bainbridge Island, WA 98110",
         "phone": "+1 206-842-8826"
@@ -772,7 +772,7 @@
       "properties": {
         "name": "Port Townsend Yacht Club",
         "region": "Olympic & Hood Canal",
-        "distance_nm": 34,
+        "distance_nm": 30,
         "website": "http://ptyc.net",
         "address": "2503 Washington St, Port Townsend, WA 98368",
         "phone": null
@@ -790,7 +790,7 @@
       "properties": {
         "name": "Portland Yacht Club",
         "region": "Portland Area",
-        "distance_nm": 144,
+        "distance_nm": 125,
         "website": "http://www.portlandyc.com",
         "address": "1241 NE Marine Dr, Portland, OR 97211",
         "phone": "+1 503-285-1922"
@@ -808,7 +808,7 @@
       "properties": {
         "name": "Quartermaster Yacht Club",
         "region": "Puget Sound South",
-        "distance_nm": 20,
+        "distance_nm": 17,
         "website": "http://quartermasteryachtclub.org",
         "address": "23428 Vashon Hwy SW, Vashon, WA 98070",
         "phone": "+1 206-498-8348"
@@ -826,7 +826,7 @@
       "properties": {
         "name": "Roche Harbor Yacht Club",
         "region": "Puget Sound North",
-        "distance_nm": 13,
+        "distance_nm": 63,
         "website": "http://www.rhyc.org",
         "address": "248 Reuben Memorial Dr, Roche Harbor, WA 98250",
         "phone": "+1 800-451-8910"
@@ -844,7 +844,7 @@
       "properties": {
         "name": "Rose City Yacht Club",
         "region": "Portland Area",
-        "distance_nm": 144,
+        "distance_nm": 125,
         "website": "http://rosecityyachtclub.org",
         "address": "3737 NE Marine Dr, Portland, OR 97211",
         "phone": "+1 503-282-2049"
@@ -862,15 +862,15 @@
       "properties": {
         "name": "Royal City Yacht Club",
         "region": "Vancouver Area",
-        "distance_nm": 104,
+        "distance_nm": 90,
         "website": "https://www.royalcityyachtclub.com/",
-        "address": "6100 Ferry Rd #1, Delta, BC V4K 0E2",
+        "address": "4753 River Rd W #302, Delta, BC V4K 1R9",
         "phone": "+1 800-334-6629"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -123.13083333333,
+          -123.07696666667,
           49.114483333333
         ]
       }
@@ -880,7 +880,7 @@
       "properties": {
         "name": "Royal New Zealand Yacht Squadron",
         "region": "New Zealand",
-        "distance_nm": 2724,
+        "distance_nm": 6087,
         "website": "http://www.rnzys.org.nz",
         "address": "181 Westhaven Dr, Auckland 1011, New Zealand",
         "phone": "+64 9 360 6800"
@@ -888,8 +888,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -174.74538333333,
-          36.835583333333
+          174.74538333333,
+          -36.835583333333
         ]
       }
     },
@@ -898,7 +898,7 @@
       "properties": {
         "name": "Royal Vancouver Yacht Club - Coal Harbour",
         "region": "Vancouver Area",
-        "distance_nm": 116,
+        "distance_nm": 101,
         "website": "http://www.royalvan.com",
         "address": "Coal Harbour Station, Vancouver, BC",
         "phone": null
@@ -916,7 +916,7 @@
       "properties": {
         "name": "Royal Vancouver Yacht Club - Jericho",
         "region": "Vancouver Area",
-        "distance_nm": 116,
+        "distance_nm": 101,
         "website": "http://www.royalvan.com",
         "address": "3811 Point Grey Rd, Vancouver, BC V6R 1B3",
         "phone": "+1 604-224-1344"
@@ -934,9 +934,9 @@
       "properties": {
         "name": "Sauvie Island Yacht Club",
         "region": "Portland Area",
-        "distance_nm": 144,
+        "distance_nm": 125,
         "website": "http://www.siyc.org",
-        "address": "Sauvie Island / Multnomah Channel, Portland, OR 97231",
+        "address": "Salpare Bay Marina, 11505 NE Yacht Harbor Dr, Portland, OR 97217",
         "phone": null
       },
       "geometry": {
@@ -952,7 +952,7 @@
       "properties": {
         "name": "Schooner Cove Yacht Club",
         "region": "BC Islands",
-        "distance_nm": 136,
+        "distance_nm": 119,
         "website": "http://www.scyc.ca",
         "address": "3521 Dolphin Dr, Nanoose Bay, BC V9P 9J7",
         "phone": "+1 778-762-0544"
@@ -970,10 +970,10 @@
       "properties": {
         "name": "Semiahmoo Yacht Club",
         "region": "Northern Inland Waters",
-        "distance_nm": 92,
+        "distance_nm": 80,
         "website": "http://www.semiahmooyachtclub.org",
-        "address": "9540 Semiahmoo Pkwy, Blaine, WA 98230",
-        "phone": "+1 360-371-0440"
+        "address": "Blaine Harbor, 235 Marine Dr, Blaine, WA 98230",
+        "phone": "+1 360-647-6176"
       },
       "geometry": {
         "type": "Point",
@@ -988,7 +988,7 @@
       "properties": {
         "name": "Sequim Bay Yacht Club",
         "region": "Olympic & Hood Canal",
-        "distance_nm": 40,
+        "distance_nm": 34,
         "website": "http://www.sequimbayyacht.club",
         "address": "2577 W Sequim Bay Rd, Sequim, WA 98382",
         "phone": "+1 360-683-3283"
@@ -1006,9 +1006,9 @@
       "properties": {
         "name": "Shelter Bay Yacht Club",
         "region": "Whidbey & Everett",
-        "distance_nm": 49,
+        "distance_nm": 42,
         "website": "http://shelterbayyachtclub.org",
-        "address": "Shoshone Dr, La Conner, WA 98257",
+        "address": "1000 Shoshone Dr, La Conner, WA 98257",
         "phone": null
       },
       "geometry": {
@@ -1024,7 +1024,7 @@
       "properties": {
         "name": "Shelton Yacht Club",
         "region": "Puget Sound South",
-        "distance_nm": 45,
+        "distance_nm": 39,
         "website": "http://www.SheltonYachtClub.com",
         "address": "701 E Pine St, Shelton, WA 98584",
         "phone": "+1 360-426-9476"
@@ -1042,9 +1042,9 @@
       "properties": {
         "name": "Silva Bay Yacht Club",
         "region": "BC Islands",
-        "distance_nm": 117,
+        "distance_nm": 102,
         "website": "http://www.silvabayyachtclub.com",
-        "address": "3336 South Rd, Gabriola, BC V0R 1X6",
+        "address": "Page's Resort & Marina, 3350 Coast Rd, Gabriola, BC V0R 1X7",
         "phone": "+1 778-674-8426"
       },
       "geometry": {
@@ -1060,7 +1060,7 @@
       "properties": {
         "name": "Sinclair Inlet Yacht Club",
         "region": "Puget Sound North",
-        "distance_nm": 14,
+        "distance_nm": 12,
         "website": "http://sinclairinletyachtclub.org",
         "address": "707 Sidney Pkwy, Port Orchard, WA 98366",
         "phone": "+1 360-769-2213"
@@ -1078,9 +1078,9 @@
       "properties": {
         "name": "South Whidbey Yacht Club",
         "region": "Puget Sound North",
-        "distance_nm": 25,
+        "distance_nm": 22,
         "website": "http://swyachtclub.org",
-        "address": "Holmes Harbor, Greenbank/Freeland, WA",
+        "address": "South Whidbey Harbor, 228 Wharf St, Langley, WA 98260",
         "phone": null
       },
       "geometry": {
@@ -1096,7 +1096,7 @@
       "properties": {
         "name": "Swinomish Yacht Club",
         "region": "Whidbey & Everett",
-        "distance_nm": 50,
+        "distance_nm": 43,
         "website": "http://www.cruisesyc.org",
         "address": "310 N 1st St, La Conner, WA 98257",
         "phone": "+1 360-466-4902"
@@ -1114,9 +1114,9 @@
       "properties": {
         "name": "Three Tree Point Yacht Club",
         "region": "Puget Sound South",
-        "distance_nm": 20,
+        "distance_nm": 17,
         "website": "http://www.ttpyc.org",
-        "address": "Three Tree Point, Burien, WA 98166",
+        "address": "Des Moines Marina, 22307 Dock Ave S, Des Moines, WA 98198",
         "phone": null
       },
       "geometry": {
@@ -1132,9 +1132,9 @@
       "properties": {
         "name": "Totem Yacht Club",
         "region": "Puget Sound South",
-        "distance_nm": 29,
+        "distance_nm": 25,
         "website": "https://totem.clubexpress.com",
-        "address": "5045 N Highland St, Ruston, WA 98407",
+        "address": "Foss Harbor Marina, 821 Dock St, Tacoma, WA 98402",
         "phone": "+1 253-759-9062"
       },
       "geometry": {
@@ -1150,7 +1150,7 @@
       "properties": {
         "name": "Vancouver Rowing Club",
         "region": "Vancouver Area",
-        "distance_nm": 117,
+        "distance_nm": 101,
         "website": "http://www.vancouverrowingclub.ca",
         "address": "450 Stanley Park Dr, Vancouver, BC V6G 3E2",
         "phone": "+1 604-687-3400"
@@ -1168,7 +1168,7 @@
       "properties": {
         "name": "Ventura Yacht Club",
         "region": "Southern California",
-        "distance_nm": 943,
+        "distance_nm": 819,
         "website": "http://www.venturayachtclub.org",
         "address": "1755 Spinnaker Dr, Ventura, CA 93001",
         "phone": "+1 805-642-0426"
@@ -1186,7 +1186,7 @@
       "properties": {
         "name": "Walla Walla Yacht Club",
         "region": "Columbia River",
-        "distance_nm": 200,
+        "distance_nm": 174,
         "website": "http://www.wallawallayachtclub.com",
         "address": "539 Port Kelly Rd, Kennewick, WA 99337",
         "phone": "+1 509-547-4946"
@@ -1204,9 +1204,9 @@
       "properties": {
         "name": "West Sound Corinthian Yacht Club",
         "region": "Puget Sound North",
-        "distance_nm": 14,
+        "distance_nm": 12,
         "website": "http://www.wscyc.net",
-        "address": "Dyes Inlet / Tracyton area, WA",
+        "address": "Port Orchard Marina, 707 Sidney Pkwy, Port Orchard, WA 98366",
         "phone": null
       },
       "geometry": {
@@ -1222,7 +1222,7 @@
       "properties": {
         "name": "Willamette Sailing Club",
         "region": "Portland Area",
-        "distance_nm": 153,
+        "distance_nm": 133,
         "website": "http://www.willamettesailingclub.com/",
         "address": "6336 S Beaver Ave, Portland, OR 97239",
         "phone": "+1 503-246-5345"
