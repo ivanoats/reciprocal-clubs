@@ -38,7 +38,8 @@ Each feature includes:
 
 - club name
 - region
-- distance from Seattle in nautical miles
+- straight-line distance in nautical miles from Sloop Tavern Yacht Club at
+  Shilshole Bay
 - website
 - address
 - phone number
@@ -286,7 +287,9 @@ Notes:
 
 - **Club count**: exactly 68 active reciprocal clubs in the curated dataset
 - **Coordinates**: GeoJSON-standard `[longitude, latitude]`
-- **Distance**: stored as `distance_nm`
+- **Distance**: stored as `distance_nm`, in whole nautical miles from the Sloop
+  Tavern Yacht Club point in `data/clubs.json`. Recalculate it whenever a club's
+  coordinates change; `src/data/clubs-data.test.ts` checks it
 - **Phone format**: E.164-style strings such as `+1 360-293-5277`
 - **Regions**: use the existing 16 region names from the dataset; do
   not invent new names casually
@@ -318,7 +321,7 @@ Notes:
   "properties": {
     "name": "Anacortes Yacht Club",
     "region": "Northern Inland Waters",
-    "distance_nm": 58,
+    "distance_nm": 51,
     "website": "http://www.anacortesyachtclub.org",
     "address": "611 T Ave, Anacortes, WA 98221",
     "phone": "+1 360-293-5277"
