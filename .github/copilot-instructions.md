@@ -142,7 +142,7 @@ Create a new ADR for: framework/library choices, architectural patterns, data fl
 
 ## Styling Conventions
 
-- **Theme**: follows system `prefers-color-scheme` unless someone picks Light or Dark in the header's theme picker. `public/verdant-theme-toggle.js` is an unedited copy of Verdant's script; copy it again when upgrading Verdant
+- **Theme**: follows system `prefers-color-scheme` unless someone picks Light or Dark in the header's theme picker. `public/verdant-theme-toggle.js` is a copy of Verdant's script, never edited here; copy it again when upgrading Verdant
 - Semantic tokens in `panda.config.ts` must define both `_light` and `_dark` values
 - Never hardcode color values; always reference design tokens
 

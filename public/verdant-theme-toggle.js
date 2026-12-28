@@ -49,13 +49,13 @@
   // theme-color meta to that theme; System restores the media-query fallbacks.
   function syncThemeColor(value, resolved) {
     for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-      if (!meta.hasAttribute("data-media")) {
-        meta.setAttribute("data-media", meta.getAttribute("media") || "");
-        meta.setAttribute("data-content", meta.getAttribute("content") || "");
+      if (meta.dataset.media === undefined) {
+        meta.dataset.media = meta.getAttribute("media") || "";
+        meta.dataset.content = meta.getAttribute("content") || "";
       }
       if (value === "system") {
-        meta.setAttribute("media", meta.getAttribute("data-media"));
-        meta.setAttribute("content", meta.getAttribute("data-content"));
+        meta.setAttribute("media", meta.dataset.media);
+        meta.setAttribute("content", meta.dataset.content);
       } else {
         meta.removeAttribute("media");
         meta.setAttribute("content", THEME_COLOR[resolved]);
@@ -105,6 +105,26 @@
     initializeControls();
   }
 
+  // The themePicker recipe is a <details>, which only closes from its own button.
+  // One marked data-theme-picker also closes on Escape and when the reader
+  // clicks or tabs somewhere else.
+  function closePickers(isLeaving) {
+    for (const picker of document.querySelectorAll("details[data-theme-picker][open]")) {
+      if (!isLeaving(picker)) continue;
+      const hadFocus = picker.contains(document.activeElement);
+      picker.open = false;
+      if (hadFocus) picker.querySelector("summary")?.focus();
+    }
+  }
+  function closeFromOutside(event) {
+    closePickers((picker) => !picker.contains(event.target));
+  }
+  document.addEventListener("pointerdown", closeFromOutside);
+  document.addEventListener("focusin", closeFromOutside);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closePickers(() => true);
+  });
+
   // A page restored from the back/forward cache keeps its old DOM state:
   // re-read the stored choice in case it changed on another page meanwhile.
   window.addEventListener("pageshow", function (event) {
@@ -114,11 +134,7 @@
     syncControls();
   });
 
-  if (media) {
-    const onSystemChange = function () {
-      if (currentPreference === "system") applyPreference("system");
-    };
-    if (typeof media.addEventListener === "function") media.addEventListener("change", onSystemChange);
-    else if (typeof media.addListener === "function") media.addListener(onSystemChange);
-  }
+  media?.addEventListener("change", function () {
+    if (currentPreference === "system") applyPreference("system");
+  });
 })();

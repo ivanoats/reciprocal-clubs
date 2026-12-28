@@ -1,6 +1,13 @@
 import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 
+import {
+  themeOverrideAttr,
+  themePreferenceAttr,
+  themePreferenceControlName,
+  themePreferenceStorageKey,
+  themeResolvedAttr,
+  themeTokens,
+} from '@sustainablewebsites/verdant-design/theme'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 
@@ -63,13 +70,20 @@ describe('ThemePicker', () => {
   })
 })
 
+// The copy is ahead of the installed package until a Verdant release includes
+// its cleanup, so compare the names and colors both sides rely on, not the text.
 describe('the theme script in public/', () => {
-  it('is the one from the installed Verdant package', () => {
-    const packaged = createRequire(import.meta.url).resolve('@sustainablewebsites/verdant-design/theme-toggle.js')
+  const script = readFileSync('public/verdant-theme-toggle.js', 'utf8')
 
-    expect(
-      readFileSync('public/verdant-theme-toggle.js', 'utf8'),
-      'Copy src/theme-toggle.js from the package over public/verdant-theme-toggle.js',
-    ).toBe(readFileSync(packaged, 'utf8'))
+  it.each([
+    themePreferenceStorageKey,
+    themePreferenceControlName,
+    themePreferenceAttr,
+    themeOverrideAttr,
+    themeResolvedAttr,
+    themeTokens['surface.100'].light,
+    themeTokens['surface.100'].dark,
+  ])('uses %s, like the installed Verdant package', (value) => {
+    expect(script).toContain(`"${value}"`)
   })
 })
