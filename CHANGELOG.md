@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/ivanoats/reciprocal-clubs/compare/v1.2.0...v1.3.0) (2026-12-28)
+
+### Features
+
+* **ui:** bring the sailing look back in Verdant ([#78](https://github.com/ivanoats/reciprocal-clubs/issues/78)) ([a2f9eb9](https://github.com/ivanoats/reciprocal-clubs/commit/a2f9eb9a90d44e2ae25b3c3f8e655910d4fe50f2)), closes [#31](https://github.com/ivanoats/reciprocal-clubs/issues/31)
+
 ## [1.2.0](https://github.com/ivanoats/reciprocal-clubs/compare/v1.1.0...v1.2.0) (2026-12-28)
 
 ### Features
