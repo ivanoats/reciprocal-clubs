@@ -162,7 +162,7 @@
         "region": "Puget Sound South",
         "distance_nm": 26,
         "website": "http://www.cyct.com",
-        "address": "5624 Marine View Dr, Tacoma, WA 98422",
+        "address": "Dock Street Marina, 1817 Dock St, Tacoma, WA 98421",
         "phone": null
       },
       "geometry": {
@@ -252,7 +252,7 @@
         "region": "Northern Inland Waters",
         "distance_nm": 61,
         "website": "http://dhyc.org",
-        "address": "Deer Harbor, Orcas Island, WA 98245",
+        "address": "Deer Harbor Marina, 5164 Deer Harbor Rd, Deer Harbor, WA 98243",
         "phone": null
       },
       "geometry": {
@@ -306,7 +306,7 @@
         "region": "Northern Inland Waters",
         "distance_nm": 51,
         "website": "http://www.fidalgoyachtclub.org",
-        "address": "6046 Sands Way, Anacortes, WA 98221",
+        "address": "Cap Sante Marina, 1019 Q Ave, Anacortes, WA 98221",
         "phone": "+1 360-299-9123"
       },
       "geometry": {
@@ -324,7 +324,7 @@
         "region": "Puget Sound South",
         "distance_nm": 23,
         "website": "http://www.fircrestyc.org",
-        "address": "Day Island area, Tacoma, WA",
+        "address": "Breakwater Marina, 5603 N Waterfront Dr, Tacoma, WA 98407",
         "phone": null
       },
       "geometry": {
@@ -342,7 +342,7 @@
         "region": "Northern Inland Waters",
         "distance_nm": 50,
         "website": "http://www.FlounderBayYC.com",
-        "address": "Flounder Bay (Skyline), Anacortes, WA 98221",
+        "address": "Skyline Marina, 2400 Skyline Way, Anacortes, WA 98221",
         "phone": null
       },
       "geometry": {
@@ -360,7 +360,7 @@
         "region": "Seattle Area",
         "distance_nm": 2,
         "website": "http://hhycseattle.com",
-        "address": "Seattle, WA",
+        "address": "Fishermen's Terminal, 3919 18th Ave W, Seattle, WA 98119",
         "phone": null
       },
       "geometry": {
@@ -414,7 +414,7 @@
         "region": "Puget Sound North",
         "distance_nm": 8,
         "website": "http://kcyc.org",
-        "address": "25815 Washington Blvd NE, Kingston, WA 98346",
+        "address": "Port of Kingston, 25864 Washington Blvd NE, Kingston, WA 98346",
         "phone": "+1 360-297-3371"
       },
       "geometry": {
@@ -576,7 +576,7 @@
         "region": "Whidbey & Everett",
         "distance_nm": 21,
         "website": "http://www.navyyachtclubeverett.com",
-        "address": "Naval Station Everett, 2000 W Marine View Dr, Everett, WA 98201",
+        "address": "Port of Everett Marina, 1205 Craftsman Way, Everett, WA 98201",
         "phone": null
       },
       "geometry": {
@@ -864,7 +864,7 @@
         "region": "Vancouver Area",
         "distance_nm": 90,
         "website": "https://www.royalcityyachtclub.com/",
-        "address": "6100 Ferry Rd #1, Delta, BC V4K 0E2",
+        "address": "4753 River Rd W #302, Delta, BC V4K 1R9",
         "phone": "+1 800-334-6629"
       },
       "geometry": {
@@ -936,7 +936,7 @@
         "region": "Portland Area",
         "distance_nm": 125,
         "website": "http://www.siyc.org",
-        "address": "Sauvie Island / Multnomah Channel, Portland, OR 97231",
+        "address": "Salpare Bay Marina, 11505 NE Yacht Harbor Dr, Portland, OR 97217",
         "phone": null
       },
       "geometry": {
@@ -972,8 +972,8 @@
         "region": "Northern Inland Waters",
         "distance_nm": 80,
         "website": "http://www.semiahmooyachtclub.org",
-        "address": "9540 Semiahmoo Pkwy, Blaine, WA 98230",
-        "phone": "+1 360-371-0440"
+        "address": "Blaine Harbor, 235 Marine Dr, Blaine, WA 98230",
+        "phone": "+1 360-647-6176"
       },
       "geometry": {
         "type": "Point",
@@ -1008,7 +1008,7 @@
         "region": "Whidbey & Everett",
         "distance_nm": 42,
         "website": "http://shelterbayyachtclub.org",
-        "address": "Shoshone Dr, La Conner, WA 98257",
+        "address": "1000 Shoshone Dr, La Conner, WA 98257",
         "phone": null
       },
       "geometry": {
@@ -1044,7 +1044,7 @@
         "region": "BC Islands",
         "distance_nm": 102,
         "website": "http://www.silvabayyachtclub.com",
-        "address": "3336 South Rd, Gabriola, BC V0R 1X6",
+        "address": "Page's Resort & Marina, 3350 Coast Rd, Gabriola, BC V0R 1X7",
         "phone": "+1 778-674-8426"
       },
       "geometry": {
@@ -1080,7 +1080,7 @@
         "region": "Puget Sound North",
         "distance_nm": 22,
         "website": "http://swyachtclub.org",
-        "address": "Holmes Harbor, Greenbank/Freeland, WA",
+        "address": "South Whidbey Harbor, 228 Wharf St, Langley, WA 98260",
         "phone": null
       },
       "geometry": {
@@ -1116,7 +1116,7 @@
         "region": "Puget Sound South",
         "distance_nm": 17,
         "website": "http://www.ttpyc.org",
-        "address": "Three Tree Point, Burien, WA 98166",
+        "address": "Des Moines Marina, 22307 Dock Ave S, Des Moines, WA 98198",
         "phone": null
       },
       "geometry": {
@@ -1134,7 +1134,7 @@
         "region": "Puget Sound South",
         "distance_nm": 25,
         "website": "https://totem.clubexpress.com",
-        "address": "5045 N Highland St, Ruston, WA 98407",
+        "address": "Foss Harbor Marina, 821 Dock St, Tacoma, WA 98402",
         "phone": "+1 253-759-9062"
       },
       "geometry": {
@@ -1206,7 +1206,7 @@
         "region": "Puget Sound North",
         "distance_nm": 12,
         "website": "http://www.wscyc.net",
-        "address": "Dyes Inlet / Tracyton area, WA",
+        "address": "Port Orchard Marina, 707 Sidney Pkwy, Port Orchard, WA 98366",
         "phone": null
       },
       "geometry": {

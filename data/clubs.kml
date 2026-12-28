@@ -53,7 +53,7 @@ Phone: +1 778-762-0544
         <name>Silva Bay Yacht Club</name>
         <description>Distance: 102 nm
 Website: http://www.silvabayyachtclub.com
-Address: 3336 South Rd, Gabriola, BC V0R 1X6
+Address: Page&apos;s Resort &amp; Marina, 3350 Coast Rd, Gabriola, BC V0R 1X7
 Phone: +1 778-674-8426
 </description>
         <Point>
@@ -235,7 +235,7 @@ Address: Squalicum Harbor, Bellingham, WA 98225
         <name>Deer Harbor Yacht Club</name>
         <description>Distance: 61 nm
 Website: http://dhyc.org
-Address: Deer Harbor, Orcas Island, WA 98245
+Address: Deer Harbor Marina, 5164 Deer Harbor Rd, Deer Harbor, WA 98243
 </description>
         <Point>
           <coordinates>-123.00273333333,48.620583333333,0</coordinates>
@@ -245,7 +245,7 @@ Address: Deer Harbor, Orcas Island, WA 98245
         <name>Fidalgo Yacht Club</name>
         <description>Distance: 51 nm
 Website: http://www.fidalgoyachtclub.org
-Address: 6046 Sands Way, Anacortes, WA 98221
+Address: Cap Sante Marina, 1019 Q Ave, Anacortes, WA 98221
 Phone: +1 360-299-9123
 </description>
         <Point>
@@ -256,7 +256,7 @@ Phone: +1 360-299-9123
         <name>Flounder Bay Yacht Club</name>
         <description>Distance: 50 nm
 Website: http://www.FlounderBayYC.com
-Address: Flounder Bay (Skyline), Anacortes, WA 98221
+Address: Skyline Marina, 2400 Skyline Way, Anacortes, WA 98221
 </description>
         <Point>
           <coordinates>-122.68071666667,48.491266666667,0</coordinates>
@@ -298,8 +298,8 @@ Address: Point Roberts Marina, Point Roberts, WA 98281
         <name>Semiahmoo Yacht Club</name>
         <description>Distance: 80 nm
 Website: http://www.semiahmooyachtclub.org
-Address: 9540 Semiahmoo Pkwy, Blaine, WA 98230
-Phone: +1 360-371-0440
+Address: Blaine Harbor, 235 Marine Dr, Blaine, WA 98230
+Phone: +1 360-647-6176
 </description>
         <Point>
           <coordinates>-122.765,48.991666666667,0</coordinates>
@@ -379,7 +379,7 @@ Phone: +1 503-282-2049
         <name>Sauvie Island Yacht Club</name>
         <description>Distance: 125 nm
 Website: http://www.siyc.org
-Address: Sauvie Island / Multnomah Channel, Portland, OR 97231
+Address: Salpare Bay Marina, 11505 NE Yacht Harbor Dr, Portland, OR 97217
 </description>
         <Point>
           <coordinates>-122.65833333333,45.605666666667,0</coordinates>
@@ -403,7 +403,7 @@ Phone: +1 503-246-5345
         <name>Kingston Cove Yacht Club</name>
         <description>Distance: 8 nm
 Website: http://kcyc.org
-Address: 25815 Washington Blvd NE, Kingston, WA 98346
+Address: Port of Kingston, 25864 Washington Blvd NE, Kingston, WA 98346
 Phone: +1 360-297-3371
 </description>
         <Point>
@@ -458,7 +458,7 @@ Phone: +1 360-769-2213
         <name>South Whidbey Yacht Club</name>
         <description>Distance: 22 nm
 Website: http://swyachtclub.org
-Address: Holmes Harbor, Greenbank/Freeland, WA
+Address: South Whidbey Harbor, 228 Wharf St, Langley, WA 98260
 </description>
         <Point>
           <coordinates>-122.404275,48.0387,0</coordinates>
@@ -468,7 +468,7 @@ Address: Holmes Harbor, Greenbank/Freeland, WA
         <name>West Sound Corinthian Yacht Club</name>
         <description>Distance: 12 nm
 Website: http://www.wscyc.net
-Address: Dyes Inlet / Tracyton area, WA
+Address: Port Orchard Marina, 707 Sidney Pkwy, Port Orchard, WA 98366
 </description>
         <Point>
           <coordinates>-122.63955,47.544366666667,0</coordinates>
@@ -481,7 +481,7 @@ Address: Dyes Inlet / Tracyton area, WA
         <name>Corinthian Yacht Club of Tacoma</name>
         <description>Distance: 26 nm
 Website: http://www.cyct.com
-Address: 5624 Marine View Dr, Tacoma, WA 98422
+Address: Dock Street Marina, 1817 Dock St, Tacoma, WA 98421
 </description>
         <Point>
           <coordinates>-122.43251666667,47.2462,0</coordinates>
@@ -513,7 +513,7 @@ Phone: +1 206-878-7220
         <name>Fircrest Yacht Club</name>
         <description>Distance: 23 nm
 Website: http://www.fircrestyc.org
-Address: Day Island area, Tacoma, WA
+Address: Breakwater Marina, 5603 N Waterfront Dr, Tacoma, WA 98407
 </description>
         <Point>
           <coordinates>-122.5115,47.305,0</coordinates>
@@ -566,7 +566,7 @@ Phone: +1 360-426-9476
         <name>Three Tree Point Yacht Club</name>
         <description>Distance: 17 nm
 Website: http://www.ttpyc.org
-Address: Three Tree Point, Burien, WA 98166
+Address: Des Moines Marina, 22307 Dock Ave S, Des Moines, WA 98198
 </description>
         <Point>
           <coordinates>-122.3308,47.401266666667,0</coordinates>
@@ -576,7 +576,7 @@ Address: Three Tree Point, Burien, WA 98166
         <name>Totem Yacht Club</name>
         <description>Distance: 25 nm
 Website: https://totem.clubexpress.com
-Address: 5045 N Highland St, Ruston, WA 98407
+Address: Foss Harbor Marina, 821 Dock St, Tacoma, WA 98402
 Phone: +1 253-759-9062
 </description>
         <Point>
@@ -601,7 +601,7 @@ Phone: +1 206-914-6562
         <name>Hidden Harbor Yacht Club</name>
         <description>Distance: 2 nm
 Website: http://hhycseattle.com
-Address: Seattle, WA
+Address: Fishermen&apos;s Terminal, 3919 18th Ave W, Seattle, WA 98119
 </description>
         <Point>
           <coordinates>-122.3783,47.658583333333,0</coordinates>
@@ -672,7 +672,7 @@ Phone: +1 604-682-3292
         <name>Royal City Yacht Club</name>
         <description>Distance: 90 nm
 Website: https://www.royalcityyachtclub.com/
-Address: 6100 Ferry Rd #1, Delta, BC V4K 0E2
+Address: 4753 River Rd W #302, Delta, BC V4K 1R9
 Phone: +1 800-334-6629
 </description>
         <Point>
@@ -740,7 +740,7 @@ Phone: +1 425-259-5275
         <name>Navy Yacht Club - Everett</name>
         <description>Distance: 21 nm
 Website: http://www.navyyachtclubeverett.com
-Address: Naval Station Everett, 2000 W Marine View Dr, Everett, WA 98201
+Address: Port of Everett Marina, 1205 Craftsman Way, Everett, WA 98201
 </description>
         <Point>
           <coordinates>-122.22333333333,48.000166666667,0</coordinates>
@@ -761,7 +761,7 @@ Phone: +1 360-675-1314
         <name>Shelter Bay Yacht Club</name>
         <description>Distance: 42 nm
 Website: http://shelterbayyachtclub.org
-Address: Shoshone Dr, La Conner, WA 98257
+Address: 1000 Shoshone Dr, La Conner, WA 98257
 </description>
         <Point>
           <coordinates>-122.5132,48.381033333333,0</coordinates>
