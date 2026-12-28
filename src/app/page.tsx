@@ -3,6 +3,7 @@ import { GeoJsonClubRepository } from '@/adapters/repositories/geojson-club-repo
 import { ClubExplorer } from '@/ui/components/club-explorer'
 import { ClubFilters } from '@/ui/components/club-filters'
 import { CompassIcon } from '@/ui/components/icons'
+import { ThemePicker } from '@/ui/components/theme-picker'
 import { countByRegion } from '@/domain/club'
 import { css } from '../../styled-system/css'
 import { container, stack } from '../../styled-system/patterns'
@@ -27,33 +28,36 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   return (
     <div className={container({ maxWidth: '1280px', py: { base: '6', md: '8' } })}>
       <header className={stack({ gap: '2', mb: '6' })}>
-        <h1
-          className={css({
-            display: 'flex',
-            alignItems: 'center',
-            gap: '3',
-            fontSize: { base: 'displayMd', md: 'displayLg' },
-            lineHeight: { base: 'displayMd', md: 'displayLg' },
-            fontWeight: '700',
-            letterSpacing: '-0.01em',
-            textWrap: 'balance',
-          })}
-        >
-          <span
+        <div className={css({ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '3' })}>
+          <h1
             className={css({
-              display: 'grid',
-              placeItems: 'center',
-              flexShrink: 0,
-              boxSize: { base: '10', md: '12' },
-              borderRadius: 'md',
-              bg: 'accent',
-              color: 'accent.ink',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '3',
+              fontSize: { base: 'displayMd', md: 'displayLg' },
+              lineHeight: { base: 'displayMd', md: 'displayLg' },
+              fontWeight: '700',
+              letterSpacing: '-0.01em',
+              textWrap: 'balance',
             })}
           >
-            <CompassIcon className={css({ boxSize: { base: '28px', md: '34px' } })} />
-          </span>
-          <span>STYC Reciprocal Clubs</span>
-        </h1>
+            <span
+              className={css({
+                display: 'grid',
+                placeItems: 'center',
+                flexShrink: 0,
+                boxSize: { base: '10', md: '12' },
+                borderRadius: 'md',
+                bg: 'accent',
+                color: 'accent.ink',
+              })}
+            >
+              <CompassIcon className={css({ boxSize: { base: '28px', md: '34px' } })} />
+            </span>
+            <span>STYC Reciprocal Clubs</span>
+          </h1>
+          <ThemePicker />
+        </div>
         <p className={css({ color: 'ink.muted', maxW: '65ch' })}>
           {allClubs.length} yacht clubs with reciprocal privileges for Sloop Tavern Yacht Club members. Contact a club
           before you go to confirm what it offers.

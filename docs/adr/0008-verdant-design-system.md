@@ -23,7 +23,8 @@ and layout patterns. Its colors resolve by default and follow
 
 ## Consequences
 
-- Light, dark and increased-contrast themes work without a toggle.
+- Light, dark and increased-contrast themes work without a toggle. A System,
+  Light and Dark picker was added on 2026-12-28, using Verdant's theme script.
 - Two fewer font files to download.
 - Verdant is at 0.x, so a minor version can change its API.
 - Map tiles stay light in dark mode, because the chart sources have no dark

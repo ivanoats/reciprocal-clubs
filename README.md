@@ -347,7 +347,9 @@ Important implementation constraints:
 - No Tailwind
 - App code should use ESM `import`/`export`
 - MapLibre stays in client components only
-- Theme follows system `prefers-color-scheme`
+- Theme follows system `prefers-color-scheme` until someone picks Light or Dark
+  in the header. Verdant's script in `public/verdant-theme-toggle.js` applies
+  the choice; copy it again from the package when you upgrade Verdant
 
 ## Architecture
 
