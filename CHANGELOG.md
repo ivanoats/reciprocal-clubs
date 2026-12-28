@@ -1,3 +1,13 @@
+## [1.4.0](https://github.com/ivanoats/reciprocal-clubs/compare/v1.3.0...v1.4.0) (2026-12-28)
+
+### Features
+
+* **theme:** add a system, light and dark picker to the header ([#80](https://github.com/ivanoats/reciprocal-clubs/issues/80)) ([3a10895](https://github.com/ivanoats/reciprocal-clubs/commit/3a10895d2e70a8f285f50f29f034a891be6f63a6))
+
+### Bug Fixes
+
+* **data:** correct club positions, distances and addresses ([#79](https://github.com/ivanoats/reciprocal-clubs/issues/79)) ([75f79c1](https://github.com/ivanoats/reciprocal-clubs/commit/75f79c123b456b69efc20ad2dad6f9e19a3af0a4))
+
 ## [1.3.0](https://github.com/ivanoats/reciprocal-clubs/compare/v1.2.0...v1.3.0) (2026-12-28)
 
 ### Features
