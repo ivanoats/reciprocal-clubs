@@ -28,9 +28,9 @@ describe('boundsForClubs', () => {
 })
 
 describe('useMapViewport', () => {
-  it('refits when the filtered clubs change', () => {
+  it('refits when the filtered clubs change, even while a style is loading', () => {
     const map = new FakeMap()
-    map.styleLoaded = true
+    map.styleLoaded = false
     const { rerender } = renderHook(({ clubs }) => useMapViewport(asMap(map), clubs), {
       initialProps: { clubs: [] as Club[] },
     })
@@ -56,20 +56,10 @@ describe('useMapViewport', () => {
     expect(result.current.zoom).toBe(13)
   })
 
-  it('fits the PNW bounds immediately when the style is already loaded', () => {
-    const map = new FakeMap()
-    map.styleLoaded = true
-    renderHook(() => useMapViewport(asMap(map), []))
-    expect(map.fitBoundsCalls).toHaveLength(1)
-  })
-
-  it('defers the bounds fit to the load event when the style is not ready', () => {
+  it('fits the PNW bounds as soon as the map exists', () => {
     const map = new FakeMap()
     map.styleLoaded = false
     renderHook(() => useMapViewport(asMap(map), []))
-
-    expect(map.fitBoundsCalls).toHaveLength(0)
-    act(() => map.emit('load'))
     expect(map.fitBoundsCalls).toHaveLength(1)
   })
 

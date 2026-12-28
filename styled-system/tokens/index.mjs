@@ -1875,26 +1875,6 @@ const tokens = {
     "value": "var(--colors-sunlight)",
     "variable": "var(--colors-sunlight)"
   },
-  "colors.bgCanvas": {
-    "value": "var(--colors-surface-100)",
-    "variable": "var(--colors-bg-canvas)"
-  },
-  "colors.bgSurface": {
-    "value": "var(--colors-surface-200)",
-    "variable": "var(--colors-bg-surface)"
-  },
-  "colors.textPrimary": {
-    "value": "var(--colors-ink)",
-    "variable": "var(--colors-text-primary)"
-  },
-  "colors.textMuted": {
-    "value": "var(--colors-ink-muted)",
-    "variable": "var(--colors-text-muted)"
-  },
-  "colors.borderSubtle": {
-    "value": "var(--colors-border)",
-    "variable": "var(--colors-border-subtle)"
-  },
   "spacing.-1": {
     "value": "calc(var(--spacing-1) * -1)",
     "variable": "var(--spacing-1)"

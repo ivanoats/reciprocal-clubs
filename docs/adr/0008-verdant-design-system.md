@@ -20,8 +20,6 @@ and layout patterns. Its colors resolve by default and follow
   `button`, `card` and `fieldInput` recipes.
 - Use system fonts. The Manrope and Space Grotesk web fonts are gone.
 - Take marker colors from the same package, so the map matches the page.
-- Keep the older names (`bgSurface`, `textMuted` and so on) as aliases, because
-  the map component still uses them.
 
 ## Consequences
 

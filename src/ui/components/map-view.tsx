@@ -244,9 +244,9 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
           gap: '1',
           rounded: 'full',
           border: '1px solid',
-          borderColor: 'borderSubtle',
-          bg: 'var(--colors-bg-surface, white)',
-          color: 'var(--colors-text-primary, #0f172a)',
+          borderColor: 'border',
+          bg: 'surface.200',
+          color: 'ink',
           p: '1',
           boxShadow: 'md',
           opacity: 0.98,
@@ -262,8 +262,8 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             py: '1.5',
             fontSize: 'sm',
             fontWeight: '600',
-            color: mapMode === 'nautical' ? 'textPrimary' : 'textMuted',
-            bg: mapMode === 'nautical' ? 'var(--colors-bg-canvas, #e2e8f0)' : 'bgSurface',
+            color: mapMode === 'nautical' ? 'ink' : 'ink.muted',
+            bg: mapMode === 'nautical' ? 'surface.100' : 'surface.200',
             boxShadow: mapMode === 'nautical' ? 'sm' : 'none',
           })}
           onClick={() => setMapMode('nautical')}
@@ -280,8 +280,8 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             py: '1.5',
             fontSize: 'sm',
             fontWeight: '600',
-            color: mapMode === 'standard' ? 'textPrimary' : 'textMuted',
-            bg: mapMode === 'standard' ? 'var(--colors-bg-canvas, #e2e8f0)' : 'bgSurface',
+            color: mapMode === 'standard' ? 'ink' : 'ink.muted',
+            bg: mapMode === 'standard' ? 'surface.100' : 'surface.200',
             boxShadow: mapMode === 'standard' ? 'sm' : 'none',
           })}
           onClick={() => setMapMode('standard')}
@@ -298,8 +298,8 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             py: '1.5',
             fontSize: 'sm',
             fontWeight: '600',
-            color: mapMode === 'wmts' ? 'textPrimary' : 'textMuted',
-            bg: mapMode === 'wmts' ? 'var(--colors-bg-canvas, #e2e8f0)' : 'bgSurface',
+            color: mapMode === 'wmts' ? 'ink' : 'ink.muted',
+            bg: mapMode === 'wmts' ? 'surface.100' : 'surface.200',
             boxShadow: mapMode === 'wmts' ? 'sm' : 'none',
           })}
           onClick={() => setMapMode('wmts')}
@@ -321,12 +321,12 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             zIndex: 1,
             rounded: 'md',
             border: '1px solid',
-            borderColor: 'borderSubtle',
-            bg: 'var(--colors-bg-surface, white)',
+            borderColor: 'border',
+            bg: 'surface.200',
             px: '2.5',
             py: '1.5',
             fontSize: 'xs',
-            color: 'var(--colors-text-muted, #334155)',
+            color: 'ink.muted',
             boxShadow: 'sm',
             opacity: 0.96,
           })}
@@ -349,12 +349,12 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
             zIndex: 1,
             rounded: 'md',
             border: '1px solid',
-            borderColor: 'borderSubtle',
-            bg: 'bgSurface',
+            borderColor: 'border',
+            bg: 'surface.200',
             px: '2.5',
             py: '1.5',
             fontSize: 'xs',
-            color: 'textMuted',
+            color: 'ink.muted',
             boxShadow: 'sm',
             opacity: 0.96,
           })}
@@ -365,7 +365,7 @@ export const MapView = ({ clubs, selectedClubName, onSelectClub }: MapViewProps)
 
       <div
         aria-label="Club map"
-        className={css({ w: 'full', h: 'full', bg: 'bgCanvas' })}
+        className={css({ w: 'full', h: 'full', bg: 'surface.100' })}
         ref={containerRef}
         role="region"
       />

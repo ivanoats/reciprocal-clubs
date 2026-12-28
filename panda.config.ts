@@ -8,21 +8,6 @@ export default defineConfig({
   outdir: 'styled-system',
   jsxFramework: 'react',
   presets: ['@pandacss/preset-base', '@pandacss/preset-panda', verdantPreset],
-  theme: {
-    extend: {
-      semanticTokens: {
-        colors: {
-          // Names the map component used before Verdant. They point at Verdant's
-          // tokens, so prefer surface.*, ink.* and border in new code.
-          bgCanvas: { value: '{colors.surface.100}' },
-          bgSurface: { value: '{colors.surface.200}' },
-          textPrimary: { value: '{colors.ink}' },
-          textMuted: { value: '{colors.ink.muted}' },
-          borderSubtle: { value: '{colors.border}' },
-        },
-      },
-    },
-  },
   // MapLibre's stylesheet is not in a cascade layer, so it beats Panda's layers
   // unless these are marked important. Without them, dark mode puts light text
   // on MapLibre's fixed white panels.

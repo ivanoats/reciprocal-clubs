@@ -49,14 +49,9 @@ export const useMapViewport = (
   // Fits the map to the filtered clubs, on load and whenever the filters change.
   useEffect(() => {
     if (!map) return
-    const fit = () => { map.fitBounds(boundsForClubs(clubs), { padding: 36, maxZoom: 11, duration: 0 }) }
-    if (map.isStyleLoaded()) {
-      fit()
-    } else {
-      map.once('load', fit)
-      // skipcq: JS-0045
-      return () => { map.off('load', fit) }
-    }
+    // The camera doesn't depend on the style, and waiting for 'load' would lose
+    // any filter change made after it has fired.
+    map.fitBounds(boundsForClubs(clubs), { padding: 36, maxZoom: 11, duration: 0 })
   }, [clubs, map])
 
   // Club selection — highlight marker and fly to club.
